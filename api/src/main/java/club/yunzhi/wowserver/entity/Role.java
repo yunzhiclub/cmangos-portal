@@ -10,13 +10,8 @@ import lombok.Data;
 public class Role extends BaseEntity<Long> {
     public static String KEY_ADMIN = "admin";
     // 标记员
-    public static String KEY_ANNOTATOR = "annotator";
-    // 客户
-    public static String KEY_CUSTOMER = "customer";
-    // 审核员
-    public static String KEY_AUDITOR = "auditor";
-    // 数据整理员(图片管理者)
-    public static String KEY_DATA_CLEAR = "dataClear";
+    public static String KEY_USER = "user";
+
 
     private String name;
     @Column(name = "k", unique = true, nullable = false)
