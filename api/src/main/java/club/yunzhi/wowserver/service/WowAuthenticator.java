@@ -33,7 +33,7 @@ public class WowAuthenticator {
         BigInteger N = new BigInteger("894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7", 16);
         BigInteger verifier = g.modPow(h2Int, N);
 
-        return verifier.toByteArray();
+        return reverseBytes(verifier.toByteArray());
     }
 
     private static byte[] reverseBytes(byte[] data) {
