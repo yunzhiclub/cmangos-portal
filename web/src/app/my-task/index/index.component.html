@@ -1,0 +1,60 @@
+<form class="form-inline" (ngSubmit)="onQuery()" [formGroup]="formGroup">
+  <input type="text" class="form-control mr-2 mt-3" formControlName="name" placeholder="名称">
+  <app-my-task-select-state formControlName="state" class="mt-3 mr-2"></app-my-task-select-state>
+  <button type="submit" class="btn btn-info mt-3"><i class="fa fas fa-search"></i>查询
+  </button>
+</form>
+
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <yz-size [size]="param.size" (changeSize)="onChangeSize($event)"></yz-size>
+  </div>
+  <div class="col-6 text-right">
+    <a class="btn btn-primary" routerLink="add"><i class="fa fas fa-plus"></i>新增</a>
+  </div>
+</div>
+
+<table class="table table-striped mt-2">
+  <thead>
+  <tr class="table-primary">
+    <th>序号</th>
+    <th>系统编号</th>
+    <th>名称</th>
+    <th>领取时间</th>
+    <th>状态</th>
+    <th>图片进度</th>
+    <th>人物进度</th>
+    <th>操作</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let myTask of pageData?.content; index as index">
+    <td>{{ index + 1 }}</td>
+    <td>{{myTask.id}}</td>
+    <td>{{ myTask?.name }}</td>
+    <td>{{ myTask?.createTime | date: 'yyyy-MM-dd'}}</td>
+    <td [innerHTML]="myTask.state | myTaskStatePipe"></td>
+    <td>{{ myTask?.labeledImgNum }} / {{ myTask?.checkedImgNum }} / {{ myTask?.totalImgNum }}</td>
+    <td>{{ myTask?.labeledPerNum }} / {{ myTask?.checkedPerNum }} / {{ myTask?.totalPerNum }}</td>
+    <td>
+      <ng-container *ngIf="currentUser.containerState === containerStates.running.value">
+        <a class="text-primary mr-3" *ngIf="!myTask?.bePushed" matTooltip="推送"
+           (click)="onPush(myTask?.id)"><i class="bi bi-airplane-engines-fill"></i></a>
+        <a class="text-primary mr-3" *ngIf="myTask?.bePushed && myTask.state < myTaskStates.approving.value"
+           matTooltip="开始标注"
+           (click)="onAnnotate(myTask)"><i class="bi bi-skip-end-circle"></i></a>
+        <span class="text-danger mr-3" *ngIf="myTask?.bePushed && myTask.state < myTaskStates.approving.value"
+           matTooltip="重新推送"
+           (click)="onRePushToLabelStudio(myTask)"><i class="bi bi-repeat"></i></span>
+      </ng-container>
+
+      <a class="text-info mr-3 " matTooltip="查看" routerLink='view/{{myTask.id}}'><i class="bi bi-eye-fill"></i></a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+<yz-page [size]="pageData?.size"
+         [page]="pageData?.number"
+         [totalElements]="pageData?.totalElements"
+         (changePage)="onChangePage($event)"></yz-page>
+<router-outlet></router-outlet>

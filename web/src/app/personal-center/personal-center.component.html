@@ -1,0 +1,56 @@
+
+
+<div class="row">
+  <div class="card mt-5 col-7 offset-1">
+    <div class="card-body">
+      <div class="row">
+        <div class="offset-1 col-3 text-right">
+          <label class="col-form-label">姓名</label>
+        </div>
+        <div class="col-8 pt-2">{{account.name}}</div>
+      </div>
+      <div class="row">
+        <div class="offset-1 col-3 text-right">
+          <label class="col-form-label">用户名</label>
+        </div>
+        <div class="col-8 pt-2">
+          <a>{{account.username}}</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="offset-1 col-3 text-right">
+          <label class="col-form-label">微信号</label>
+        </div>
+        <div class="col-8 pt-2">
+          <a>{{account.wechatNum}}</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="offset-1 col-3 text-right">
+          <label class="col-form-label">角色</label>
+        </div>
+        <div class="col-8 pt-2">
+          <ng-container *ngFor="let role of account.roles, last as last">
+            {{role.name}} {{last ? '': ','}}
+          </ng-container>
+        </div>
+      </div>
+      <div class="row">
+        <div class="offset-1 col-3 text-right">
+          <label class="col-form-label">容器当前状态</label>
+        </div>
+        <div class="col-8 pt-2">
+          <span class="mr-3" [innerHTML]="accountService.snapshot.currentUser.containerState | containerState"></span>
+          <button (click)="onStartContainer()" *ngIf="accountService.snapshot.currentUser.containerState === containerState.stop.value" >启动容器</button>
+        </div>
+      </div>
+      <hr/>
+      <div class="row mt-2">
+        <div class="offset-3 col-7">
+          <a class="btn btn-primary btn-sm mr-3" routerLink="changePassword"><i class="bi bi-pencil-square"></i>修改密码</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>

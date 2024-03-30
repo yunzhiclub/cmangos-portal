@@ -1,0 +1,5 @@
+<nz-select nzSize="large" nzShowSearch nzAllowClear nzPlaceHolder="请选择桶" [formControl]="bucketNameSelect">
+    <nz-option nzCustomContent *ngFor="let bucket of canAddBuckets" [nzLabel]="bucket.name" [nzValue]="bucket.name">
+        {{bucket?.name}}
+    </nz-option>
+  </nz-select>

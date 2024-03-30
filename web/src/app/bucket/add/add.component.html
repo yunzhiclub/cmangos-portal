@@ -1,0 +1,21 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item active" aria-current="page">新增桶</li>
+    </ol>
+  </nav>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group row">
+      <label class="offset-3  col-form-label"><code>*</code>名称</label>
+      <div class="col-sm-4 ">
+        <app-minio-objects-select formControlName="name"></app-minio-objects-select>
+      </div>
+    </div>
+    <hr/>
+    <div class="form-group row ">
+      <div class="col-sm-3 offset-9">
+        <button type="button" class="btn btn-secondary mr-1" (click)="onClose()"><i class="bi bi-x"></i>关闭</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i>确定</button>
+      </div>
+    </div>
+  </form>

@@ -1,0 +1,72 @@
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <yz-size [size]="param.size" (changeSize)="onChangeSize($event)"></yz-size>
+  </div>
+  <div class="col-md-6 text-right">
+    <button type="button" class="btn btn-sm btn-primary mr-2" (click)="onChooseAll()"><i class="bi bi-{{chooseAll ? 'check2-square' : 'app'}}"></i>全选</button>
+    <button type="button" class="btn btn-sm btn-primary mr-2" [disabled]="getChooseTaskCount() === 0" (click)="onDownload()"><i class="bi bi-arrow-down-circle"></i>{{getChooseTaskCount()}}({{getImageCount()}})下载</button>
+    <button type="button" class="btn btn-sm btn-primary" [disabled]="getChooseTaskCount() === 0" (click)="onBatchUpdateStateToDownloaded()">批量设置为已下载</button>
+  </div>
+</div>
+
+<table class="table table-striped mt-2">
+  <thead>
+  <tr class="table-primary">
+    <th>选择</th>
+    <th>序号</th>
+    <th>数据桶</th>
+    <th>文件夹</th>
+    <th>图片数量</th>
+    <th>状态</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let task of tasks; index as index">
+    <td  (click)="task.beChoose = !task.beChoose">
+      <i *ngIf="task.beChoose" class="bi bi-check2-square"></i>
+      <i *ngIf="!task.beChoose" class="bi bi-app"></i>
+    </td>
+    <td>{{ index + 1 }}</td>
+    <td>{{ task.bucket }}</td>
+    <td>{{ task.prefix}}</td>
+    <td>{{task.imageCount}}</td>
+    <td bind-innerHTML="task.state | taskStatus"></td>
+  </tr>
+  </tbody>
+</table>
+
+<yz-page [size]="pageData?.size"
+         [page]="pageData?.number"
+         [totalElements]="pageData?.totalElements"
+         (changePage)="onChangePage($event)"></yz-page>
+<router-outlet></router-outlet>
+
+<nz-modal [(nzVisible)]="isVisible" nzOkText="生成命令" nzTitle="下载任务" [nzWidth]="'600px'"  (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+  <ng-container *nzModalContent >
+    <form [formGroup]="form" >
+      <div class="form-group row">
+        <label class="offset-2 text-right col-form-label"><code>*</code>本地保存路径()</label>
+        <div class="col-sm-6">
+          <input class="form-control" formControlName="savePath" placeholder="例如：d:\data"/>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label class="offset-2 text-right col-form-label"><code>*</code>minio别名</label>
+        <div class="col-sm-6">
+          <input class="form-control" formControlName="minioAlias"/>
+        </div>
+      </div>
+      <div class="form-group row">
+      <div class="offset-2 code-box" #codeBox *ngIf="shouCommand">
+        <div class="code-header">
+          <div class="title">指令</div>
+          <div class="btn-copy">
+            <button class="btn" (click)="onCopyToClipboard(command)">复制</button>
+          </div>
+        </div>
+        <code class="code-content" style="height: 100px" [textContent]="command"></code>
+      </div>
+      </div>
+    </form>
+  </ng-container>
+</nz-modal>

@@ -1,0 +1,49 @@
+<div class="row mb-2 mt-2">
+    <div class="col-6">
+      <span class="btn btn-primary" (click)="onClose()"><i class="bi bi-reply"></i>返回</span>
+    </div>
+    <div class="col-6 text-right" *ngIf="myTaskReview && (myTaskReview?.state !== myTaskReviewStatus.done.value)">
+      <button class="btn btn-sm btn-success mr-1" type="button" (click)="onUpdateState(myTaskReview)"><i class="bi bi-arrow-repeat"></i>更新状态</button>
+      <button class="btn btn-sm btn-primary" type="button" (click)="onRefresh()"><i class="bi bi-repeat"></i>刷新</button>
+    </div>
+  </div>
+
+  <table class="table table-striped mt-2">
+    <thead>
+    <tr class="table-primary">
+      <th>序号</th>
+      <th>图片名称</th>
+      <th>是否标注</th>
+      <th>标注时间</th>
+      <th>审核建议</th>
+      <th>状态</th>
+    </tr>
+    </thead>
+    <tbody *ngIf="myTaskReview">
+    <ng-container *ngFor="let myTaskItem of myTaskReview.myTask.items; index as index, index as i">
+      <tr>
+        <td>
+          {{ i + 1 }}
+        </td>
+        <td>{{ myTaskItem?.prefix }}</td>
+        <td [innerHTML]="myTaskItem?.beAnnotated | isTrueOrFalse"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <ng-container *ngIf="myTaskItem?.annotations">
+        <tr *ngFor="let annotation of myTaskItem?.annotations; index as index, index as i">
+          <td>--| 人员:{{annotation.personalId - myTaskReview.myTask.labelBeginId + 1}}</td>
+          <td>{{annotation.errorMessage}}</td>
+          <td>
+            <span [innerHTML]="annotation.beSuccess | isTrueOrFalse: {true: '上传成功', false: '校验失败'}"></span>
+            <span *ngIf="!annotation.beSuccess" matTooltip="删除" (click)="onDelete(annotation)"><i class="bi bi-trash"></i></span>
+          </td>
+          <td>{{annotation.createTime | date: 'MM-dd HH:mm:ss'}}</td>
+          <td>{{annotation.auditSuggest}}</td>
+          <td [innerHTML]="annotation.state | annotationStates"></td>
+        </tr>
+      </ng-container>
+    </ng-container>
+    </tbody>
+  </table>

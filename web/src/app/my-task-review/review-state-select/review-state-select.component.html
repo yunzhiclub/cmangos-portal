@@ -1,0 +1,5 @@
+<nz-select nzSize="large"  nzAllowClear nzPlaceHolder="选择状态" [formControl]="selectState">
+  <nz-option nzCustomContent *ngFor="let state of myTaskStates" [nzLabel]="state.description" [nzValue]="state.value">
+    {{state?.description}}
+  </nz-option>
+</nz-select>
