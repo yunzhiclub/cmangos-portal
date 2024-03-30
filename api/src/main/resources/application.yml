@@ -18,18 +18,6 @@ spring:
 server:
   port: 8080
 
-app:
-  minio:
-    endpoint: http://127.0.0.1:9000
-    accessKey: zfHchQoDFRVv35jatEm6
-    secretKey: Pxw6z06cUj0TGb91nl87pRSKeMIeV8BDccFb9Dm1
-    defaultExpiredDays: 1
-    
-  label-studio:
-    token: yunzhi.club                    # 统一设置label studio 回推数据的token
-    host: http://localhost                # label studio 所在的主机
-    api-url: http://192.168.20.243:8081   # label studio 回推数据时，本服务的访问地址
-    image: heartexlabs/label-studio:1.11.0
 ---
 spring:
   config:
@@ -95,13 +83,3 @@ spring:
     
 server:
   port: 8080
-
-app:
-  minio:
-    endpoint: http://127.0.0.1:9000
-    accessKey: rqf4plwJ5twsGj0lguhI
-    secretKey: A8G2Q2WT6af82xNJwRsrLPZn1oDgALjHK4B5T7Gk
-    
-  label-studio:
-    api-url: http://192.168.1.5:8080   # label studio 回推数据时，本服务的访问地址
-    

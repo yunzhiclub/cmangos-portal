@@ -1,6 +1,6 @@
 package club.yunzhi.wowserver.service;
 
-import club.yunzhi.wowserver.dto.AccountDto;
+import club.yunzhi.wowserver.dto.UserDto;
 import club.yunzhi.wowserver.entity.User;
 import club.yunzhi.wowserver.entity.Role;
 import club.yunzhi.wowserver.repository.UserRepository;
@@ -79,7 +79,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public User save(AccountDto.SaveRequest saveRequest) {
+    public User save(UserDto.SaveRequest saveRequest) {
         User user = new User();
         user.setName(saveRequest.getName());
         user.setUsername(saveRequest.getUsername());
@@ -88,8 +88,8 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public Boolean changeState(AccountDto.ChangeStateRequest changeStateRequest) {
-        User user = this.userRepository.findById(changeStateRequest.getAccountId()).orElseThrow(EntityNotFoundException::new);
+    public Boolean changeState(UserDto.ChangeStateRequest changeStateRequest) {
+        User user = this.userRepository.findById(changeStateRequest.getUserId()).orElseThrow(EntityNotFoundException::new);
         user.setState(!user.getState());
         return this.userRepository.save(user).getState();
     }
@@ -100,7 +100,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public void updatePassword(AccountDto.UpdatePasswordRequest updatePasswordRequest) {
+    public void updatePassword(UserDto.UpdatePasswordRequest updatePasswordRequest) {
         this.getCurrentLoginAccount().ifPresent(account -> {
             if (this.passwordEncoder.matches(updatePasswordRequest.getOldPassword(), account.getPassword())) {
                 account.setPassword(updatePasswordRequest.getNewPassword());
@@ -115,7 +115,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public User update(Long id, AccountDto.UpdateRequest updateRequest) {
+    public User update(Long id, UserDto.UpdateRequest updateRequest) {
         User user = this.getById(id);
         user.setName(updateRequest.getName());
         List<Role> roles = new ArrayList<>();
