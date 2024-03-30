@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.HexFormat;
+
 /**
  * @author panjie 3792535@qq.com
  * @date 2024/3/30
@@ -35,6 +37,9 @@ public class Account {
     // 4 = Chinese
     private Byte locale = 4;
 
+    // 关联 ID
+    private int recruiter = 0;
+
     public void setUsername(String username) {
         if (username != null) {
             username = username.toUpperCase();
@@ -53,6 +58,10 @@ public class Account {
             this.salt = WowAuthenticator.generateSalt();
             this.verifier = WowAuthenticator.calculateVerifier(this.username, this.password, this.salt);
         }
+    }
+
+    public String getPassword() {
+        return HexFormat.of().formatHex(this.salt) + ":" + HexFormat.of().formatHex(this.salt);
     }
 
     public interface PasswordView {

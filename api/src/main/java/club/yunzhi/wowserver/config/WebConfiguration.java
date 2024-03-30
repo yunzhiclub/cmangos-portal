@@ -47,6 +47,13 @@ public class WebConfiguration implements WebMvcConfigurer {
         }
     }
 
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+        User.setPasswordEncoder(passwordEncoder);
+        return passwordEncoder;
+    }
+
     /**
      * 配置JsonView
      */

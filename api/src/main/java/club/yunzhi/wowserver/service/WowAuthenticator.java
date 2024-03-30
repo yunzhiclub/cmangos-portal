@@ -7,8 +7,11 @@ import java.nio.ByteBuffer;
 import java.security.SecureRandom;
 
 /**
+ * wow对应的认证算法
  * @author panjie 3792535@qq.com
  * @date 2024/3/30
+ * https://github.com/TrinityCore/TrinityCore/issues/25157
+ * https://trinitycore.info/database/335/auth/account
  */
 public class WowAuthenticator {
     public static byte[] calculateVerifier(String username, String password, byte[] salt) {
