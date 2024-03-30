@@ -1,0 +1,34 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item active" aria-current="page">编辑配置</li>
+    </ol>
+  </nav>
+  
+  <form  [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+    <div class="form-group row">
+      <label class="col-4 text-right col-form-label"><code>*</code>key</label>
+      <div class="col-sm-4 mt-2">
+        {{this.formGroup.get("key").value}}
+      </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-4 text-right col-form-label"><code>*</code>value</label>
+        <div class="col-sm-4">
+          <input type="text" formControlName="value" class="form-control">
+        </div>
+      </div>
+    <div class="form-group row">
+      <label class="col-4 text-right col-form-label">描述</label>
+      <div class="col-sm-4">
+        <input type="text" formControlName="descripton" class="form-control">
+      </div>
+    </div>
+    <hr/>
+    <div class="form-group row pr-3">
+      <div class="col-12 text-right">
+        <button type="button" class="btn btn-secondary mr-1" (click)="onClose()"><i class="bi bi-x"></i>关闭</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i>确定</button>
+      </div>
+    </div>
+  </form>
+  

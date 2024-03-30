@@ -1,0 +1,40 @@
+<form class="form-inline" (ngSubmit)="onQuery()">
+    <input type="text" class="form-control mr-2 mt-3" [formControl]="name" placeholder="名称">
+    <button type="submit" class="btn btn-info mt-3"><i class="fa fas fa-search"></i>查询
+    </button>
+  </form>
+  <div class="row mb-2 mt-2">
+    <div class="col-md-6">
+      <yz-size [size]="param.size" (changeSize)="onChangeSize($event)"></yz-size>
+    </div>
+    <div class="col-6 text-right">
+      <a class="btn btn-primary" routerLink="add"><i class="fa fas fa-plus"></i>新增</a>
+    </div>
+  </div>
+
+  <table class="table table-striped mt-2">
+    <thead>
+    <tr class="table-primary">
+      <th>序号</th>
+      <th>key</th>
+      <th>value</th>
+      <th>描述</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let setting of pageData?.content; index as index">
+      <td>{{ index + 1 }}</td>
+      <td>{{ setting?.key}}</td>
+      <td>{{ setting?.value }}</td>
+      <td>{{ setting?.descripton}}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <yz-page [size]="pageData?.size"
+           [page]="pageData?.number"
+           [totalElements]="pageData?.totalElements"
+           (changePage)="onChangePage($event)"></yz-page>
+  <router-outlet></router-outlet>
+
+

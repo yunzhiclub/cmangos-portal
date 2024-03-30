@@ -1,0 +1,6 @@
+<nz-select nzSize="large"  [nzMode]="'multiple'" nzAllowClear nzPlaceHolder="选择角色" [formControl]="selectRoles"
+           [compareWith]="compareWith">
+  <nz-option nzCustomContent *ngFor="let role of accountRoles" [nzLabel]="role.name" [nzValue]="role">
+    {{role.name}}
+  </nz-option>
+</nz-select>

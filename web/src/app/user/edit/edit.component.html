@@ -1,0 +1,38 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page">编辑用户</li>
+  </ol>
+</nav>
+<form  [formGroup]="formGroup" (ngSubmit)="onSave()">
+  <div class="form-group row">
+    <label class="col-4 col-form-label text-right"><code>*</code>名称</label>
+    <div class="col-sm-4">
+      <input type="text" class="form-control" id="name" formControlName="name" [yzFormValidator]="formGroup.get('name')">
+    </div>
+  </div>
+
+  <div class="form-group row">
+    <label class="col-4 col-form-label text-right"><code>*</code>用户名</label>
+    <div class="col-sm-4 mt-2 ml-1">
+      <div>{{account.username}}</div>
+    </div>
+  </div>
+
+  <div class="form-group row">
+    <label class="col-4 col-form-label text-right"><code>*</code>角色</label>
+    <div class="col-sm-4">
+      <app-account-role-state formControlName="roles" [yzFormValidator]="formGroup.get('roles')"></app-account-role-state>
+    </div>
+  </div>
+  <hr/>
+  <div class="form-group row">
+    <div class="col-sm-3 offset-9">
+      <button type="button" class="btn btn-secondary mr-1" (click)="onClose()">
+        <i class="fa far fa-times-circle" ></i>关闭
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="formGroup.invalid">
+        <i class="fa fa-save"></i>保存
+      </button>
+    </div>
+  </div>
+</form>
