@@ -1,9 +1,9 @@
 package club.yunzhi.wowserver.service;
 
 import club.yunzhi.wowserver.dto.AccountDto;
-import club.yunzhi.wowserver.entity.Account;
+import club.yunzhi.wowserver.entity.User;
 import club.yunzhi.wowserver.entity.Role;
-import club.yunzhi.wowserver.repository.AccountRepository;
+import club.yunzhi.wowserver.repository.UserRepository;
 import club.yunzhi.wowserver.repository.RoleRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -29,17 +29,17 @@ import java.util.Optional;
  * @date 2024/3/3
  */
 @Service
-public class AccountServiceImpl implements AccountService, UserDetailsService {
+public class UserServiceImpl implements UserService, UserDetailsService {
     private final org.slf4j.Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final AccountRepository accountRepository;
+    private final UserRepository userRepository;
 
     private final PasswordEncoder passwordEncoder;
 
     private final RoleRepository roleRepository;
 
-    public AccountServiceImpl(AccountRepository accountRepository, PasswordEncoder passwordEncoder, RoleRepository roleRepository) {
-        this.accountRepository = accountRepository;
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, RoleRepository roleRepository) {
+        this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.roleRepository = roleRepository;
     }
@@ -47,52 +47,51 @@ public class AccountServiceImpl implements AccountService, UserDetailsService {
     @Override
     @Transactional
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Optional<Account> accountOptional = this.accountRepository.findByUsername(username);
+        Optional<User> accountOptional = this.userRepository.findByUsername(username);
         if (!accountOptional.isPresent()) {
             throw new UsernameNotFoundException("username is not match");
         }
 
-        Account account = accountOptional.get();
+        User user = accountOptional.get();
         // 防止后期进行用户权限调用时报no session错误
-        account.getAuthorities();
-        return account;
+        user.getAuthorities();
+        return user;
     }
 
     @Override
     public Long getCurrentLoginAccountId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        Account account = (Account) authentication.getPrincipal();
-        if (null == account) {
+        User user = (User) authentication.getPrincipal();
+        if (null == user) {
             throw new RuntimeException("no account login");
         }
-        return account.getId();
+        return user.getId();
     }
 
     @Override
-    public Account findByUsername(String username) {
-        return this.accountRepository.findByUsername(username).orElseThrow(EntityNotFoundException::new);
+    public User findByUsername(String username) {
+        return this.userRepository.findByUsername(username).orElseThrow(EntityNotFoundException::new);
     }
 
     @Override
-    public Page<Account> page(String name, Pageable pageable) {
-        return this.accountRepository.page(name, pageable);
+    public Page<User> page(String name, Pageable pageable) {
+        return this.userRepository.page(name, pageable);
     }
 
     @Override
-    public Account save(AccountDto.SaveRequest saveRequest) {
-        Account account = new Account();
-        account.setName(saveRequest.getName());
-        account.setUsername(saveRequest.getUsername());
-        account.setWechatNum(saveRequest.getWechatNum());
-        account.setPassword("yunzhi");
-        return this.accountRepository.save(account);
+    public User save(AccountDto.SaveRequest saveRequest) {
+        User user = new User();
+        user.setName(saveRequest.getName());
+        user.setUsername(saveRequest.getUsername());
+        user.setPassword("yunzhi");
+        return this.userRepository.save(user);
     }
 
     @Override
     public Boolean changeState(AccountDto.ChangeStateRequest changeStateRequest) {
-        Account account = this.accountRepository.findById(changeStateRequest.getAccountId()).orElseThrow(EntityNotFoundException::new);
-        account.setState(!account.getState());
-        return this.accountRepository.save(account).getState();
+        User user = this.userRepository.findById(changeStateRequest.getAccountId()).orElseThrow(EntityNotFoundException::new);
+        user.setState(!user.getState());
+        return this.userRepository.save(user).getState();
     }
 
     @Override
@@ -105,39 +104,38 @@ public class AccountServiceImpl implements AccountService, UserDetailsService {
         this.getCurrentLoginAccount().ifPresent(account -> {
             if (this.passwordEncoder.matches(updatePasswordRequest.getOldPassword(), account.getPassword())) {
                 account.setPassword(updatePasswordRequest.getNewPassword());
-                this.accountRepository.save(account);
+                this.userRepository.save(account);
             }
         });
     }
 
     @Override
-    public Account getById(Long id) {
-        return this.accountRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+    public User getById(Long id) {
+        return this.userRepository.findById(id).orElseThrow(EntityNotFoundException::new);
     }
 
     @Override
-    public Account update(Long id, AccountDto.UpdateRequest updateRequest) {
-        Account account = this.getById(id);
-        account.setName(updateRequest.getName());
+    public User update(Long id, AccountDto.UpdateRequest updateRequest) {
+        User user = this.getById(id);
+        user.setName(updateRequest.getName());
         List<Role> roles = new ArrayList<>();
         updateRequest.getRoles().forEach(idDto -> {
             roles.add(new Role(idDto.getId()));
         });
-        account.setRoles(roles);
-        account.setWechatNum(updateRequest.getWechatNum());
-        return this.accountRepository.save(account);
+        user.setRoles(roles);
+        return this.userRepository.save(user);
     }
 
     @Override
     public String resetPassword(Long id) {
         String password = RandomStringUtils.randomAlphabetic(6);
-        Account account = this.accountRepository.findById(id).orElseThrow(EntityNotFoundException::new);
-        account.setPassword(password);
-        this.accountRepository.save(account);
+        User user = this.userRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+        user.setPassword(password);
+        this.userRepository.save(user);
         return password;
     }
 
-    public Optional<Account> getCurrentLoginAccount() {
-        return this.accountRepository.findById(this.getCurrentLoginAccountId());
+    public Optional<User> getCurrentLoginAccount() {
+        return this.userRepository.findById(this.getCurrentLoginAccountId());
     }
 }

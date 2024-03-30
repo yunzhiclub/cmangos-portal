@@ -19,37 +19,10 @@ import java.util.List;
  */
 @NoArgsConstructor
 @Entity
-public class Account extends BaseEntity<Long> implements UserDetails {
-    public static Short CONTAINER_STATE_UNBORN = 0;  // 未创建
-    public static Short CONTAINER_STATE_STOP = 1;    // 停止
-    public static Short CONTAINER_STATE_RUNNING = 2; // 运行中
-
-    @Getter
-    @JsonView(ContainerNameView.class)
-    String containerName = "";
-
+public class User extends BaseEntity<Long> implements UserDetails {
     @Setter
     @Getter
     Boolean state = true;
-
-    @Getter
-    @JsonView(ContainerPortView.class)
-    Integer containerPort = null;
-
-    @Setter
-    @Getter
-    @JsonView(LabelAddressView.class)
-    String labelAddress = "";
-
-    @Deprecated
-    @Getter
-    @JsonView(RoleView.class)
-    Integer role = 0;
-
-    @Setter
-    @Getter
-    @JsonView(WechatNumView.class)
-    String wechatNum = "";
 
     @Setter
     @Getter
@@ -61,21 +34,6 @@ public class Account extends BaseEntity<Long> implements UserDetails {
     @JsonView(UsernameView.class)
     private String username;
 
-    @Setter
-    @Getter
-    @JsonView(ContainerUsernameView.class)
-    String containerUsername;
-
-    @Setter
-    @Getter
-    @JsonView(ContainerPasswordView.class)
-    String containerPassword;
-
-    @Setter
-    @Getter
-    @JsonView(ContainerStateView.class)
-    Short containerState = 0;
-
     @ManyToMany
     @JsonView(RolesView.class)
     @Getter
@@ -86,20 +44,10 @@ public class Account extends BaseEntity<Long> implements UserDetails {
         inverseJoinColumns = @JoinColumn(name = "role_id"))
     List<Role> roles = new ArrayList<>();
 
-    public void setRole(Integer role) {
-        this.role = role;
-    }
 
     @Getter
     private static PasswordEncoder passwordEncoder;
 
-    public void setContainerPort(Integer containerPort) {
-        this.containerPort = containerPort;
-    }
-
-    public void setContainerName(String containerName) {
-        this.containerName = containerName;
-    }
 
     @Override
     @Transient
@@ -113,14 +61,14 @@ public class Account extends BaseEntity<Long> implements UserDetails {
     }
 
     public static void setPasswordEncoder(PasswordEncoder passwordEncoder) {
-        Account.passwordEncoder = passwordEncoder;
+        User.passwordEncoder = passwordEncoder;
     }
 
     public void setPassword(String password) {
-        if (Account.passwordEncoder == null) {
+        if (User.passwordEncoder == null) {
             throw new RuntimeException("未设置User实体的passwordEncoder，请调用set方法设置");
         }
-        this.password = Account.passwordEncoder.encode(password);
+        this.password = User.passwordEncoder.encode(password);
     }
 
     @Override

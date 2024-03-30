@@ -1,6 +1,6 @@
 package club.yunzhi.wowserver.config;
 
-import club.yunzhi.wowserver.entity.Account;
+import club.yunzhi.wowserver.entity.User;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -23,7 +23,7 @@ public class XAuthTokenAfterFilter extends OncePerRequestFilter {
             if (xAuthToken == null || xAuthToken.isEmpty()) {
                 xAuthToken = UUID.randomUUID().toString();
             }
-            XAuthTokenBeforeFilter.map.put(xAuthToken, (Account) SecurityContextHolder.getContext().getAuthentication().getPrincipal());
+            XAuthTokenBeforeFilter.map.put(xAuthToken, (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal());
             response.addHeader("x-auth-token", xAuthToken);
         }
         filterChain.doFilter(request, response);

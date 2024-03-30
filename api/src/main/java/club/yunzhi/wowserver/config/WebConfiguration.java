@@ -1,6 +1,6 @@
 package club.yunzhi.wowserver.config;
 
-import club.yunzhi.wowserver.entity.Account;
+import club.yunzhi.wowserver.entity.User;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -50,7 +50,7 @@ public class WebConfiguration implements WebMvcConfigurer {
     @Bean
     PasswordEncoder passwordEncoder() {
         PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-        Account.setPasswordEncoder(passwordEncoder);
+        User.setPasswordEncoder(passwordEncoder);
         return passwordEncoder;
     }
 

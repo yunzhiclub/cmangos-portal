@@ -2,8 +2,8 @@ package club.yunzhi.wowserver.controller;
 
 import club.yunzhi.wowserver.config.XAuthTokenBeforeFilter;
 import club.yunzhi.wowserver.dto.AccountDto;
-import club.yunzhi.wowserver.entity.Account;
-import club.yunzhi.wowserver.service.AccountService;
+import club.yunzhi.wowserver.entity.User;
+import club.yunzhi.wowserver.service.UserService;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -18,48 +18,47 @@ import org.springframework.security.web.authentication.logout.SecurityContextLog
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
-import java.util.List;
 
 @RestController
 @RequestMapping("account")
 public class AccountController {
-    private final AccountService accountService;
+    private final UserService userService;
 
-    public AccountController(AccountService accountService) {
-        this.accountService = accountService;
+    public AccountController(UserService userService) {
+        this.userService = userService;
     }
 
     @JsonView(LoginJsonVew.class)
     @GetMapping({"login", "currentLoginUser"})
-    public Account login(Principal account) {
-        return this.accountService.findByUsername(account.getName());
+    public User login(Principal account) {
+        return this.userService.findByUsername(account.getName());
     }
 
     @PutMapping("resetPassword/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public AccountDto.ResetPasswordResponse resetPassword(@PathVariable Long id) {
-        return new AccountDto.ResetPasswordResponse(this.accountService.resetPassword(id));
+        return new AccountDto.ResetPasswordResponse(this.userService.resetPassword(id));
     }
 
     @JsonView(PageJsonView.class)
     @GetMapping("page")
     @PreAuthorize("hasRole('ADMIN')")
-    public Page<Account> page(@SortDefault.SortDefaults(@SortDefault(sort = "id", direction = Sort.Direction.DESC))
+    public Page<User> page(@SortDefault.SortDefaults(@SortDefault(sort = "id", direction = Sort.Direction.DESC))
                               Pageable pageable, @RequestParam(defaultValue = "") String name) {
-        return this.accountService.page(name, pageable);
+        return this.userService.page(name, pageable);
     }
 
     @JsonView(SaveJsonView.class)
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping()
-    public Account save(@RequestBody AccountDto.SaveRequest saveRequest) {
-        return this.accountService.save(saveRequest);
+    public User save(@RequestBody AccountDto.SaveRequest saveRequest) {
+        return this.userService.save(saveRequest);
     }
 
     @PutMapping("changeState")
     @PreAuthorize("hasRole('ADMIN')")
     public Boolean changeState(@RequestBody AccountDto.ChangeStateRequest changeStateRequest) {
-        return this.accountService.changeState(changeStateRequest);
+        return this.userService.changeState(changeStateRequest);
     }
 
     @GetMapping("logout")
@@ -75,32 +74,32 @@ public class AccountController {
 
     @GetMapping("checkPasswordIsRight")
     public boolean checkPasswordIsRight(@RequestParam String oldPassword) {
-        return this.accountService.checkPasswordIsRight(oldPassword);
+        return this.userService.checkPasswordIsRight(oldPassword);
     }
 
     @PutMapping("updatePassword")
     public void updatePassword(@RequestBody AccountDto.UpdatePasswordRequest updatePasswordRequest) {
-        this.accountService.updatePassword(updatePasswordRequest);
+        this.userService.updatePassword(updatePasswordRequest);
     }
 
     @GetMapping("{id}")
     @JsonView(GetByIdJsonView.class)
     @PreAuthorize("hasRole('ADMIN')")
-    public Account getById(@PathVariable Long id) {
-        return this.accountService.getById(id);
+    public User getById(@PathVariable Long id) {
+        return this.userService.getById(id);
     }
 
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ADMIN')")
     @JsonView(UpdateJsonView.class)
-    public Account update(@PathVariable Long id, @RequestBody AccountDto.UpdateRequest updateRequest) {
-        return this.accountService.update(id, updateRequest);
+    public User update(@PathVariable Long id, @RequestBody AccountDto.UpdateRequest updateRequest) {
+        return this.userService.update(id, updateRequest);
     }
 
-    interface PageJsonView extends Account.UsernameView, Account.WechatNumView, Account.ContainerNameView, Account.ContainerStateView, Account.RoleView, Account.RolesView {
+    interface PageJsonView extends User.UsernameView, User.WechatNumView, User.ContainerNameView, User.ContainerStateView, User.RoleView, User.RolesView {
     }
 
-    interface LoginJsonVew extends Account.ContainerNameView, Account.ContainerPortView, Account.ContainerStateView, Account.ContainerPasswordView, Account.ContainerUsernameView, Account.RoleView, Account.RolesView, Account.UsernameView, Account.WechatNumView {
+    interface LoginJsonVew extends User.ContainerNameView, User.ContainerPortView, User.ContainerStateView, User.ContainerPasswordView, User.ContainerUsernameView, User.RoleView, User.RolesView, User.UsernameView, User.WechatNumView {
     }
 
     interface SaveJsonView extends PageJsonView {

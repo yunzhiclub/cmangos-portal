@@ -1,6 +1,6 @@
 package club.yunzhi.wowserver.config;
 
-import club.yunzhi.wowserver.entity.Account;
+import club.yunzhi.wowserver.entity.User;
 import club.yunzhi.wowserver.model.ExpiredHashMap;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -13,16 +13,16 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 public class XAuthTokenBeforeFilter extends OncePerRequestFilter {
-    public static ExpiredHashMap<String, Account> map = new ExpiredHashMap<>();
+    public static ExpiredHashMap<String, User> map = new ExpiredHashMap<>();
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         final String xAuthToken = request.getHeader("x-auth-token");
         if (xAuthToken != null && !xAuthToken.isEmpty()) {
-            Account account = map.get(xAuthToken);
-            if (account != null) {
-                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(account, null,
-                    account.getAuthorities());
+            User user = map.get(xAuthToken);
+            if (user != null) {
+                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(user, null,
+                    user.getAuthorities());
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             } else {
                 map.remove(xAuthToken);

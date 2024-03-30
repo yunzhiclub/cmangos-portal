@@ -18,10 +18,10 @@ SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- ----------------------------
--- Table structure for account
+-- Table structure for user
 -- ----------------------------
-DROP TABLE IF EXISTS `account`;
-CREATE TABLE `account` (
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE `user` (
                            `id` bigint NOT NULL AUTO_INCREMENT,
                            `create_time` datetime(6) DEFAULT NULL,
                            `delete_at` bigint NOT NULL,
@@ -208,7 +208,7 @@ CREATE TABLE `my_task` (
                            KEY `FKh0gkxi2orc88e8eiptvfgrk6l` (`account_id`),
                            KEY `FKdwl7wjvprf3p4n6cn189rp2v0` (`task_id`),
                            CONSTRAINT `FKdwl7wjvprf3p4n6cn189rp2v0` FOREIGN KEY (`task_id`) REFERENCES `task` (`id`),
-                           CONSTRAINT `FKh0gkxi2orc88e8eiptvfgrk6l` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`)
+                           CONSTRAINT `FKh0gkxi2orc88e8eiptvfgrk6l` FOREIGN KEY (`account_id`) REFERENCES `user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ----------------------------
@@ -253,7 +253,7 @@ CREATE TABLE `task` (
                         PRIMARY KEY (`id`),
                         UNIQUE KEY `UKhn9t32w850nm2obptqt40iui3` (`bucket`,`prefix`),
                         KEY `FKde2mxr5jrjc43m2abr857npsl` (`receiver_id`),
-                        CONSTRAINT `FKde2mxr5jrjc43m2abr857npsl` FOREIGN KEY (`receiver_id`) REFERENCES `account` (`id`)
+                        CONSTRAINT `FKde2mxr5jrjc43m2abr857npsl` FOREIGN KEY (`receiver_id`) REFERENCES `user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;

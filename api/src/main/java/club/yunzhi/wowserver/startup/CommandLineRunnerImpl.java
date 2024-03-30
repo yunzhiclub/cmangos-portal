@@ -1,6 +1,6 @@
 package club.yunzhi.wowserver.startup;
 
-import club.yunzhi.wowserver.service.AccountService;
+import club.yunzhi.wowserver.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -18,12 +18,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class CommandLineRunnerImpl implements CommandLineRunner, Ordered {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final AccountService accountService;
+    private final UserService userService;
 
     public static int order = Ordered.HIGHEST_PRECEDENCE;
 
-    public CommandLineRunnerImpl(AccountService accountService) {
-        this.accountService = accountService;
+    public CommandLineRunnerImpl(UserService userService) {
+        this.userService = userService;
     }
 
     @Override

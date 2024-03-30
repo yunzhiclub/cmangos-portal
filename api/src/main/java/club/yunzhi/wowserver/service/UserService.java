@@ -1,24 +1,22 @@
 package club.yunzhi.wowserver.service;
 
 import club.yunzhi.wowserver.dto.AccountDto;
-import club.yunzhi.wowserver.entity.Account;
+import club.yunzhi.wowserver.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
-import java.util.List;
 
 /**
  * @author panjie 3792535@qq.com
  * @date 2024/3/3
  */
-public interface AccountService {
+public interface UserService {
     Long getCurrentLoginAccountId();
 
-    Account findByUsername(String username);
+    User findByUsername(String username);
 
-    Page<Account> page(String name, Pageable pageable);
+    Page<User> page(String name, Pageable pageable);
 
-    Account save(AccountDto.SaveRequest saveRequest);
+    User save(AccountDto.SaveRequest saveRequest);
 
     Boolean changeState(AccountDto.ChangeStateRequest changeStateRequest);
 
@@ -26,9 +24,9 @@ public interface AccountService {
 
     void updatePassword(AccountDto.UpdatePasswordRequest updatePasswordRequest);
 
-    Account getById(Long id);
+    User getById(Long id);
 
-    Account update(Long id, AccountDto.UpdateRequest updateRequest);
+    User update(Long id, AccountDto.UpdateRequest updateRequest);
 
     String resetPassword(Long id);
 }
