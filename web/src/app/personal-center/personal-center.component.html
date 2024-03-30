@@ -35,15 +35,6 @@
           </ng-container>
         </div>
       </div>
-      <div class="row">
-        <div class="offset-1 col-3 text-right">
-          <label class="col-form-label">容器当前状态</label>
-        </div>
-        <div class="col-8 pt-2">
-          <span class="mr-3" [innerHTML]="accountService.snapshot.currentUser.containerState | containerState"></span>
-          <button (click)="onStartContainer()" *ngIf="accountService.snapshot.currentUser.containerState === containerState.stop.value" >启动容器</button>
-        </div>
-      </div>
       <hr/>
       <div class="row mt-2">
         <div class="offset-3 col-7">

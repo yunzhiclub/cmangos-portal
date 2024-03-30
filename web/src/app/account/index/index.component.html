@@ -19,10 +19,7 @@
     <th>序号</th>
     <th>姓名</th>
     <th>用户名</th>
-    <th>微信号</th>
     <th>是否冻结</th>
-    <th>容器名</th>
-    <th>容器状态</th>
     <th>角色</th>
     <th>操作</th>
   </tr>
@@ -32,18 +29,9 @@
     <td>{{i + 1}}</td>
     <td>{{account.name}}</td>
     <td>{{account.username}}</td>
-    <td>{{account.wechatNum}}</td>
     <td>
       <nz-switch nzSize="small" dir="ltr" [ngModel]="account?.state" nzCheckedChildren="正常"
                  nzUnCheckedChildren="解冻" (ngModelChange)="onChangeState(account.id, account.state)"></nz-switch>
-    </td>
-    <td>{{account?.containerName}}</td>
-    <td>
-      <span bind-innerHTML="account?.containerState | containerState"></span>
-      <a class="text-info ml-1" matTooltip="创建容器" *ngIf="account?.containerState === containerStates.unborn.value" (click)="onCreateContainer(account)"><i class="fa fa-star"></i></a>
-      <a class="text-info ml-2" matTooltip="启动容器" *ngIf="account?.containerState === containerStates.stop.value" (click)="onStartContainer(account)"><i class="fa fa-star"></i></a>
-      <a class="text-info ml-2" matTooltip="停止容器" *ngIf="account?.containerState === containerStates.running.value" (click)="onStopContainer(account)"><i class="fa fa-star"></i></a>
-      <a class="text-success ml-2" matTooltip="同步容器" (click)="syncContainerState(account)"><i class="fa fas fa-sync"></i></a>
     </td>
       <td>
         <ng-container *ngFor="let role of account.roles; last as last">

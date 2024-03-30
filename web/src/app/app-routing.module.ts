@@ -27,36 +27,12 @@ const routes: Routes = [
         loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
       },
       {
-        path: 'myTask',
-        loadChildren: () => import('./my-task/my-task.module').then(m => m.MyTaskModule),
-      },
-      {
-        path: 'myTaskAdmin',
-        loadChildren: () => import('./my-task/admin/admin-routing.module').then(m => m.AdminRoutingModule)
-      },
-      {
-        path: 'task',
-        loadChildren: () => import('./task/task.module').then(m => m.TaskModule)
-      },
-      {
-        path: 'taskOwner',
-        loadChildren: () => import('./task/task-owner/task-owner.module').then(m => m.TaskOwnerModule)
-      },
-      {
-        path: 'bucket',
-        loadChildren: () => import('./bucket/bucket.module').then(m => m.BucketModule),
-      },
-      {
         path: 'personalCenter',
         loadChildren: () => import('./personal-center/personal-center.module').then(m => m.PersonalCenterModule),
       },
       {
         path: 'account',
         loadChildren: () => import('./account/account-routing.module').then(m => m.AccountRoutingModule)
-      },
-      {
-        path: 'myTaskReview',
-        loadChildren: () => import('./my-task-review/my-task-review.module').then(m => m.MyTaskReviewModule)
       },
       {
         path: 'settings',

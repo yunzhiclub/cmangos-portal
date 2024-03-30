@@ -1,7 +1,0 @@
-<nz-select nzSize="large" nzAllowClear nzPlaceHolder="标记员" [compareWith]="compareFn"
-           [formControl]="annotatorAccount">
-  <nz-option nzCustomContent *ngFor="let account of annotatorAccounts" [nzLabel]="account.name"
-             [nzValue]="account">
-    {{account?.name}}
-  </nz-option>
-</nz-select>

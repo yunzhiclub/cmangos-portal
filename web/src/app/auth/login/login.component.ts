@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup, UntypedFormBuilder, Validators} from "@angular/forms";
+import {FormControl, FormGroup, UntypedFormBuilder} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
 import { AccountService } from '../../../service/account.service';
 
