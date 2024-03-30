@@ -137,7 +137,7 @@ export class UserService extends Store<UserState> {
     //获取state快照
     const state = this.snapshot;
     state.httpParams = payload;
-    return this.httpClient.get<Page<User>>('/account/page', {params: payload})
+    return this.httpClient.get<Page<User>>('/user/page', {params: payload})
       .pipe(
         tap(data => {
           state.pageData = data as Page<User>;
@@ -179,7 +179,7 @@ export class UserService extends Store<UserState> {
    */
   @Action()
   initCurrentLoginUser(): Observable<void> {
-    return this.httpClient.get<User>('/account/currentLoginUser').pipe(map(data => {
+    return this.httpClient.get<User>('/user/currentLoginUser').pipe(map(data => {
       /*存在当前登录的用户，更新状态 否则跳转登录界面*/
       if (data) {
         const state = this.getState();
@@ -225,7 +225,7 @@ export class UserService extends Store<UserState> {
    * @param oldPassword 旧密码
    */
   updatePassword(newPassword: string, oldPassword: string): Observable<void> {
-    return this.httpClient.put<void>('/account/updatePassword', {oldPassword, newPassword});
+    return this.httpClient.put<void>('/user/updatePassword', {oldPassword, newPassword});
   }
 
   /**
@@ -234,12 +234,12 @@ export class UserService extends Store<UserState> {
    */
   checkPasswordIsRight(oldPassword: string): Observable<boolean> {
     const param = new HttpParams().set('oldPassword', oldPassword);
-    return this.httpClient.get<boolean>('/account/checkPasswordIsRight', {params: param});
+    return this.httpClient.get<boolean>('/user/checkPasswordIsRight', {params: param});
   }
 
   getAllRoles(): Observable<Role[]> {
     return of([]);
-    // return this.httpClient.get<Role[]>('/account/getAllRoles');
+    // return this.httpClient.get<Role[]>('/user/getAllRoles');
   }
 
 }
