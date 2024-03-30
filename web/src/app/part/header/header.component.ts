@@ -1,9 +1,9 @@
 import {Component, OnInit} from '@angular/core';
 import {Router} from "@angular/router";
 import {environment} from 'src/environments/environment';
-import {AccountService} from "../../../service/account.service";
+import {UserService} from "../../../service/user.service";
 import {takeUntil} from "rxjs";
-import {Account} from "../../../entity/account";
+import {User} from "../../../entity/user";
 import {BaseComponent} from "../../../share/base-component";
 
 @Component({
@@ -15,15 +15,15 @@ export class HeaderComponent extends BaseComponent implements OnInit {
 
   environment = environment;
 
-  currentUser: Account;
+  currentUser: User;
 
   constructor(private router: Router,
-              private accountService: AccountService) {
+              private accountService: UserService) {
     super();
   }
 
   ngOnInit(): void {
-    this.accountService.select(AccountService.currentUser).pipe(takeUntil(this.ngOnDestroy$))
+    this.accountService.select(UserService.currentUser).pipe(takeUntil(this.ngOnDestroy$))
       .subscribe(currentUser => {
         this.currentUser = currentUser;
       });

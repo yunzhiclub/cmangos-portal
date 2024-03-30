@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {takeUntil} from 'rxjs';
-import {Account} from 'src/entity/account';
-import {AccountService} from 'src/service/account.service';
+import {User} from 'src/entity/user';
+import {UserService} from 'src/service/user.service';
 import {BaseComponent} from 'src/share/base-component';
 import {BaseMenuRoles} from '../../entity/base-menu';
 import {Role} from '../../entity/role';
@@ -13,7 +13,7 @@ import {environment} from '../../environments/environment';
   styleUrls: ['./dashboard.component.css']
 })
 export class DashboardComponent extends BaseComponent implements OnInit {
-  currentUser: Account;
+  currentUser: User;
 
 
   protected accountRoles = new Array<Role>();
@@ -24,14 +24,14 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     size: environment.size,
   };
 
-  constructor(private accountService: AccountService
+  constructor(private accountService: UserService
   ) {
     super()
   }
 
   ngOnInit(): void {
     // 获取当前登录用户
-    this.accountService.select(AccountService.currentUser).pipe(takeUntil(this.ngOnDestroy$))
+    this.accountService.select(UserService.currentUser).pipe(takeUntil(this.ngOnDestroy$))
       .subscribe(currentUser => {
         this.currentUser = currentUser;
       });

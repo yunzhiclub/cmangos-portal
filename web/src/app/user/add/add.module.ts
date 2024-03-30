@@ -2,8 +2,7 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {AddComponent} from './add.component';
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {RouterLink} from "@angular/router";
-import {AccountRoleStateModule} from "../account-roles-state/account-role-state.module";
+import {UserRoleStateModule} from "../user-roles-state/user-role-state.module";
 
 @NgModule({
   declarations: [
@@ -13,8 +12,7 @@ import {AccountRoleStateModule} from "../account-roles-state/account-role-state.
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-        RouterLink,
-        AccountRoleStateModule
+        UserRoleStateModule
     ],
   exports: [
     AddComponent

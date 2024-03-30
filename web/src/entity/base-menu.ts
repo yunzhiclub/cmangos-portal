@@ -5,20 +5,8 @@ export const BaseMenuRoles = {
     description: '管理员'
   },
   annotator: {
-    value: 'role_annotator',
-    description: '标注员'
-  },
-  customer: {
-    value: 'role_customer',
-    description: '客户(甲方)'
-  },
-  auditor: {
-    value: 'role_auditor',
-    description: '审核员'
-  },
-  dataClear: {
-    value: 'role_dataClear',
-    description: '数据整理员'
+    value: 'role_user',
+    description: '用户'
   }
 }
 

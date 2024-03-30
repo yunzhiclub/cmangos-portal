@@ -40,5 +40,5 @@ const routes: Routes = [
     EditModule,
     AddModule]
 })
-export class AccountRoutingModule {
+export class UserRoutingModule {
 }

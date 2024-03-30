@@ -5,7 +5,7 @@ import {Router} from '@angular/router';
 import {BaseMenu} from "../../../entity/base-menu";
 import {environment} from 'src/environments/environment';
 import {menus} from 'src/conf/menu.config';
-import {AccountService} from '../../../service/account.service';
+import {UserService} from '../../../service/user.service';
 import {HasAnyAuthorityPipe} from '../../../share/authority/has-any-authority.pipe';
 @Component({
   selector: 'app-menu',
@@ -18,7 +18,7 @@ export class MenuComponent implements OnInit, OnDestroy {
   environment = environment;
   private subscription: Subscription | undefined;
 
-  constructor(private router: Router, private accountService: AccountService, private anyAuthorityPipe: HasAnyAuthorityPipe) {
+  constructor(private router: Router, private accountService: UserService, private anyAuthorityPipe: HasAnyAuthorityPipe) {
   }
 
   ngOnInit(): void {

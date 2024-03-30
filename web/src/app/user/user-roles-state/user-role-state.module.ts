@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AccountRoleStateComponent } from './account-role-state.component';
+import { UserRoleStateComponent } from './user-role-state.component';
 import {NzSelectModule} from "ng-zorro-antd/select";
 import {ReactiveFormsModule} from "@angular/forms";
 
@@ -8,10 +8,10 @@ import {ReactiveFormsModule} from "@angular/forms";
 
 @NgModule({
   declarations: [
-    AccountRoleStateComponent
+    UserRoleStateComponent
   ],
   exports: [
-    AccountRoleStateComponent
+    UserRoleStateComponent
   ],
   imports: [
     CommonModule,
@@ -19,4 +19,4 @@ import {ReactiveFormsModule} from "@angular/forms";
     ReactiveFormsModule
   ]
 })
-export class AccountRoleStateModule { }
+export class UserRoleStateModule { }

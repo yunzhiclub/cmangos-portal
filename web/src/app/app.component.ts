@@ -1,5 +1,5 @@
 import {Component, Inject, OnInit, Optional} from '@angular/core';
-import {AccountService} from '../service/account.service';
+import {UserService} from '../service/user.service';
 import {HTTP_INTERCEPTORS, HttpInterceptor} from '@angular/common/http';
 import {NgxSpinnerService} from 'ngx-spinner';
 import {Assert, randomNumber} from '@yunzhi/utils';
@@ -18,7 +18,7 @@ export class AppComponent implements OnInit {
   spinnerTypes = ['ball-fussion', 'ball-clip-rotate-multiple',
     'ball-spin-clockwise', 'cog', 'square-jelly-box', 'timer', 'ball-atom'];
 
-  constructor(public accountService: AccountService,
+  constructor(public accountService: UserService,
               @Optional() @Inject(HTTP_INTERCEPTORS) private httpInterceptors: HttpInterceptor[],
               private commonService: CommonService,
               private spinner: NgxSpinnerService,

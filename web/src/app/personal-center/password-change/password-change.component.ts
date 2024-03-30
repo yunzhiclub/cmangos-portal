@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
 import {CommonService} from "../../../service/common.service";
-import {AccountService} from "../../../service/account.service";
+import {UserService} from "../../../service/user.service";
 import {CommonValidator} from "../../../common/validator/common-validator";
 
 @Component({
@@ -17,7 +17,7 @@ export class PasswordChangeComponent  implements OnInit {
   constructor(private route: ActivatedRoute,
               private router: Router,
               private commonService: CommonService,
-              private accountService: AccountService,
+              private accountService: UserService,
               private commonValidator: CommonValidator) {
   }
 

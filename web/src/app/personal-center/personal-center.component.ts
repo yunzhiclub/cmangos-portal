@@ -1,7 +1,7 @@
 
 import {Component, OnInit} from '@angular/core';
-import {AccountService} from '../../service/account.service';
-import {Account, ContainerStates} from '../../entity/account';
+import {UserService} from '../../service/user.service';
+import {User} from '../../entity/user';
 import {BaseComponent} from "../../share/base-component";
 
 @Component({
@@ -10,20 +10,14 @@ import {BaseComponent} from "../../share/base-component";
   styleUrls: ['./personal-center.component.css']
 })
 export class PersonalCenterComponent extends BaseComponent implements OnInit{
-  containerState = ContainerStates;
-
-  account: Account
-  constructor(public accountService: AccountService) {
+  account: User
+  constructor(public accountService: UserService) {
     super()
   }
 
   ngOnInit() {
-    this.accountService.select(AccountService.currentUser).subscribe(account => {
+    this.accountService.select(UserService.currentUser).subscribe(account => {
       this.account = account;
     });
-  }
-
-  onStartContainer() {
-    this.accountService.startContainerOfCurrentAccount().subscribe();
   }
 }

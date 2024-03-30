@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
-import {Account} from "../../../entity/account";
-import {AccountService} from "../../../service/account.service";
+import {User} from "../../../entity/user";
+import {UserService} from "../../../service/user.service";
 import {CommonService} from "../../../service/common.service";
 import {BaseComponent} from "../../../share/base-component";
 import {filter, takeUntil} from "rxjs";
@@ -14,11 +14,11 @@ import {Role} from "../../../entity/role";
   styleUrls: ['./edit.component.css']
 })
 export class EditComponent extends BaseComponent implements OnInit {
-  account: Account;
+  account: User;
   formGroup: FormGroup;
   id: number;
 
-  constructor(private accountService: AccountService,
+  constructor(private accountService: UserService,
               private commonService: CommonService,
               private route: ActivatedRoute,
               private router: Router) {
@@ -37,22 +37,20 @@ export class EditComponent extends BaseComponent implements OnInit {
   }
 
   initData() {
-    this.accountService.select(AccountService.getById).pipe(takeUntil(this.ngOnDestroy$), filter(v => !!v)).subscribe((v => {
-       this.account = v as Account;
+    this.accountService.select(UserService.getById).pipe(takeUntil(this.ngOnDestroy$), filter(v => !!v)).subscribe((v => {
+       this.account = v as User;
        this.setFormGroupValue();
     }))
   }
 
   setFormGroupValue() {
     this.formGroup.get('name').setValue(this.account.name);
-    this.formGroup.get('wechatNum').setValue(this.account.wechatNum);
     this.formGroup.get('roles').setValue(this.account.roles)
   }
 
   initFormGroup() {
     this.formGroup = new FormGroup({
       name: new FormControl<string>('', [Validators.required]),
-      wechatNum: new FormControl<string>('', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]),
       roles: new FormControl<Role[]>([], [Validators.required])
     });
   }
@@ -63,7 +61,6 @@ export class EditComponent extends BaseComponent implements OnInit {
 
   onSave() {
     this.account = this.formGroup.value;
-    console.log(this.account)
     this.accountService.updateAction(this.id, this.account).subscribe(() => {
       this.commonService.success(() => {
         this.onClose();

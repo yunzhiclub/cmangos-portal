@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, UntypedFormBuilder} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
-import { AccountService } from '../../../service/account.service';
+import { UserService } from '../../../service/user.service';
 
 @Component({
   selector: 'app-login',
@@ -20,7 +20,7 @@ export class LoginComponent implements OnInit {
     private builder: UntypedFormBuilder,
     private activatedRoute: ActivatedRoute,
     private router: Router,
-    private userService: AccountService
+    private userService: UserService
   ) {
     /** 创建登录表单 */
     this.loginForm = new FormGroup({

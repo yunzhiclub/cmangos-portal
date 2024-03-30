@@ -19,13 +19,6 @@
   </div>
 
   <div class="form-group row">
-    <label class="col-4 col-form-label text-right"><code>*</code>微信号</label>
-    <div class="col-sm-4">
-      <input type="text" class="form-control" formControlName="wechatNum" [yzFormValidator]="formGroup.get('wechatNum')">
-    </div>
-  </div>
-
-  <div class="form-group row">
     <label class="col-4 col-form-label text-right"><code>*</code>角色</label>
     <div class="col-sm-4">
       <app-account-role-state formControlName="roles" [yzFormValidator]="formGroup.get('roles')"></app-account-role-state>

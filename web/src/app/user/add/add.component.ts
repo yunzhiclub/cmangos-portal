@@ -1,8 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import {Account} from 'src/entity/account';
-import {AccountService} from 'src/service/account.service';
+import {User} from 'src/entity/user';
+import {UserService} from 'src/service/user.service';
 import {CommonService} from 'src/service/common.service';
 import {Role} from "../../../entity/role";
 
@@ -21,12 +21,12 @@ export class AddComponent {
 
   constructor(private router: Router,
               private route: ActivatedRoute,
-              private accountService: AccountService,
+              private accountService: UserService,
               private commonService: CommonService) {
   }
 
   onSave(): void {
-    const account = this.formGroup.value as Account;
+    const account = this.formGroup.value as User;
 
     this.accountService.addAction(account).subscribe(v => {
       this.commonService.success(() => {

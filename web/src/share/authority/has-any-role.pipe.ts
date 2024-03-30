@@ -1,5 +1,5 @@
 import {OnDestroy, Pipe, PipeTransform} from '@angular/core';
-import {AccountService} from '../../service/account.service';
+import {UserService} from '../../service/user.service';
 
 /**
  * 多权限管道
@@ -8,7 +8,7 @@ import {AccountService} from '../../service/account.service';
   name: 'hasAnyRole'
 })
 export class HasAnyRolePipe implements PipeTransform {
-  constructor(private userService: AccountService) {
+  constructor(private userService: UserService) {
   }
 
   transform(value: string[]): boolean {

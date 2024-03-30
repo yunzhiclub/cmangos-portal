@@ -1,5 +1,5 @@
 import {Injectable} from "@angular/core";
-import {AccountService} from "../../service/account.service";
+import {UserService} from "../../service/user.service";
 import {AbstractControl, AsyncValidatorFn, ValidationErrors, ValidatorFn} from "@angular/forms";
 import {map, Observable} from "rxjs";
 
@@ -7,9 +7,9 @@ import {map, Observable} from "rxjs";
   providedIn: "root"
 })
 export class CommonValidator {
-  static accountService: AccountService;
+  static accountService: UserService;
 
-  constructor(accountService: AccountService,){
+  constructor(accountService: UserService,){
     CommonValidator.accountService = accountService;
   }
 

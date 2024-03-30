@@ -1,8 +1,8 @@
 import {inject, NgModule} from '@angular/core';
 import {RouterModule, Routes} from '@angular/router';
 import {LayoutComponent} from "./part/layout/layout.component";
-import {filter, map, of} from "rxjs";
-import {AccountService} from "../service/account.service";
+import {map} from "rxjs";
+import {UserService} from "../service/user.service";
 
 const routes: Routes = [
   {
@@ -19,7 +19,7 @@ const routes: Routes = [
     component: LayoutComponent,
     canActivateChild: [() => {
       // 保证在子路由生效时，当前登录用户存在，避免一些因刷新带来的在过滤器生效时当前登录用户为null的问题
-      return inject(AccountService).select(AccountService.currentUser).pipe(map(v => !!v));
+      return inject(UserService).select(UserService.currentUser).pipe(map(v => !!v));
     }],
     children: [
       {
@@ -31,8 +31,8 @@ const routes: Routes = [
         loadChildren: () => import('./personal-center/personal-center.module').then(m => m.PersonalCenterModule),
       },
       {
-        path: 'account',
-        loadChildren: () => import('./account/account-routing.module').then(m => m.AccountRoutingModule)
+        path: 'user',
+        loadChildren: () => import('./user/user-routing.module').then(m => m.UserRoutingModule)
       },
       {
         path: 'settings',

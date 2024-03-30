@@ -6,13 +6,13 @@ import {Role} from '../../../entity/role';
 
 @Component({
   selector: 'app-account-role-state',
-  templateUrl: './account-role-state.component.html',
-  styleUrls: ['./account-role-state.component.css'],
+  templateUrl: './user-role-state.component.html',
+  styleUrls: ['./user-role-state.component.css'],
   providers: [
-    {provide: NG_VALUE_ACCESSOR, multi: true, useExisting: forwardRef(() => AccountRoleStateComponent)}
+    {provide: NG_VALUE_ACCESSOR, multi: true, useExisting: forwardRef(() => UserRoleStateComponent)}
   ]
 })
-export class AccountRoleStateComponent implements OnInit, OnDestroy, ControlValueAccessor {
+export class UserRoleStateComponent implements OnInit, OnDestroy, ControlValueAccessor {
   private onDestroy$ = new Subject<null>();
 
   accountRoles = [] as Role[];

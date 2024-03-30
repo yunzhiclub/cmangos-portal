@@ -1,9 +1,9 @@
 import {Component, OnInit} from '@angular/core';
 import {FormControl} from "@angular/forms";
 import {Page} from "@yunzhi/ng-common";
-import {Account, ContainerStates} from '../../../entity/account';
+import {User} from '../../../entity/user';
 import {environment} from "../../../environments/environment";
-import {AccountService} from "../../../service/account.service";
+import {UserService} from "../../../service/user.service";
 import {CommonService} from "../../../service/common.service";
 
 @Component({
@@ -14,11 +14,9 @@ import {CommonService} from "../../../service/common.service";
 export class IndexComponent implements OnInit {
 
   name = new FormControl<string>('');
-  pageData = new Page<Account>();
+  pageData = new Page<User>();
 
-  containerStates = ContainerStates;
-
-  constructor(private accountService: AccountService,
+  constructor(private accountService: UserService,
               private commonService: CommonService) {
   }
 
@@ -36,7 +34,7 @@ export class IndexComponent implements OnInit {
   ngOnInit(): void {
     this.reload();
 
-    this.accountService.select(AccountService.pageData).subscribe(data => {
+    this.accountService.select(UserService.pageData).subscribe(data => {
         this.pageData = data;
       });
   }
@@ -65,43 +63,6 @@ export class IndexComponent implements OnInit {
 
   reload(): void {
     this.accountService.pageAction(this.param);
-  }
-
-  /**同步容器状态 */
-  syncContainerState(account: Account): void {
-    this.commonService.confirm(() => {
-      this.accountService.syncContainerState(account.id).subscribe({
-          next: (state) => {
-            account.containerState = state;
-            this.commonService.success(() => {
-            }, '同步成功');
-          },
-          error: () => {
-            this.commonService.error(() => {
-            }, '同步失败');
-          },
-        }
-      );
-      this.commonService.loadingToast(() => {
-      }, "请等待", "同步中");
-    }, "是否确认同步");
-  }
-
-  onCreateContainer(account: Account) {
-    this.accountService.createContainer(account).subscribe();
-  }
-
-  onStartContainer(account: Account) {
-    this.accountService.startContainer(account.id).subscribe(state => {
-      account.containerState = state;
-      this.commonService.success(() => {}, "首次启动需要约1分钟时间，请1分钟后访问");
-    });
-  }
-
-  onStopContainer(account: Account) {
-    this.accountService.stopContainer(account.id).subscribe(state => {
-      account.containerState = state;
-    });
   }
 
   resetPassword(id: number):void {
