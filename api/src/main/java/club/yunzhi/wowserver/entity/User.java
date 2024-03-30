@@ -48,6 +48,7 @@ public class User extends BaseEntity<Long> implements UserDetails {
     @Getter
     @OneToOne
     @JsonView(AccountView.class)
+    @JoinColumn(columnDefinition = "INT(11) UNSIGNED")
     Account account = null;
 
     @Getter
