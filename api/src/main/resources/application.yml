@@ -1,0 +1,107 @@
+spring:
+  profiles:
+    active: panjie-home
+  datasource:
+    url: "jdbc:mysql://localhost:3306/wow-auth?characterEncoding=utf-8"
+    username: "root"
+    password: ""
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    properties:
+      hibernate:
+        dialect: "org.hibernate.dialect.MySQL8Dialect"
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+app:
+  minio:
+    endpoint: http://127.0.0.1:9000
+    accessKey: zfHchQoDFRVv35jatEm6
+    secretKey: Pxw6z06cUj0TGb91nl87pRSKeMIeV8BDccFb9Dm1
+    defaultExpiredDays: 1
+    
+  label-studio:
+    token: yunzhi.club                    # 统一设置label studio 回推数据的token
+    host: http://localhost                # label studio 所在的主机
+    api-url: http://192.168.20.243:8081   # label studio 回推数据时，本服务的访问地址
+    image: heartexlabs/label-studio:1.11.0
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+  jpa:
+    properties:
+      hibernate:
+        dialect:
+    hibernate:
+      ddl-auto: update
+  datasource:
+    url: "jdbc:h2:mem:mini-brower"
+    driver-class-name:
+  flyway:
+    enabled: false
+app:
+  minio:
+    endpoint: http://127.0.0.1:9000
+    accessKey: rqf4plwJ5twsGj0lguhI
+    secretKey: A8G2Q2WT6af82xNJwRsrLPZn1oDgALjHK4B5T7Gk
+
+---
+spring:
+  config:
+    activate:
+      on-profile: panjie-tute
+  datasource:
+    url: "jdbc:mysql://localhost:3308/wow-auth?characterEncoding=utf-8"
+    username: "root"
+    password: ""
+  jpa:
+    generate-ddl: true
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+server:
+  port: 8080
+
+app:
+  minio:
+    endpoint: http://127.0.0.1:9000
+    accessKey: UjXVlLV37Twzg0Hf9ApQ
+    secretKey: sc0o244O3HrhjcOpqd5koPe00ePQlkeNvo55ZeZ9
+  label-studio:
+    api-url: http://10.20.1.228:8080   # label studio 回推数据时，本服务的访问地址
+---
+spring:
+  config:
+    activate:
+      on-profile: panjie-home
+  datasource:
+    url: "jdbc:mysql://localhost:3309/wow-auth?characterEncoding=utf-8"
+    username: "root"
+    password: "root"
+  jpa:
+    generate-ddl: true
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    
+server:
+  port: 8080
+
+app:
+  minio:
+    endpoint: http://127.0.0.1:9000
+    accessKey: rqf4plwJ5twsGj0lguhI
+    secretKey: A8G2Q2WT6af82xNJwRsrLPZn1oDgALjHK4B5T7Gk
+    
+  label-studio:
+    api-url: http://192.168.1.5:8080   # label studio 回推数据时，本服务的访问地址
+    
