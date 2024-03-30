@@ -44,10 +44,14 @@ public class User extends BaseEntity<Long> implements UserDetails {
         inverseJoinColumns = @JoinColumn(name = "role_id"))
     List<Role> roles = new ArrayList<>();
 
+    @Setter
+    @Getter
+    @OneToOne
+    @JsonView(AccountView.class)
+    Account account = null;
 
     @Getter
     private static PasswordEncoder passwordEncoder;
-
 
     @Override
     @Transient
@@ -131,5 +135,8 @@ public class User extends BaseEntity<Long> implements UserDetails {
     }
 
     public interface RolesView {
+    }
+
+    public interface AccountView {
     }
 }

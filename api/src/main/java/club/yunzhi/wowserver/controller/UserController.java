@@ -1,7 +1,7 @@
 package club.yunzhi.wowserver.controller;
 
 import club.yunzhi.wowserver.config.XAuthTokenBeforeFilter;
-import club.yunzhi.wowserver.dto.AccountDto;
+import club.yunzhi.wowserver.dto.UserDto;
 import club.yunzhi.wowserver.entity.User;
 import club.yunzhi.wowserver.service.UserService;
 import com.fasterxml.jackson.annotation.JsonView;
@@ -36,8 +36,8 @@ public class UserController {
 
     @PutMapping("resetPassword/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public AccountDto.ResetPasswordResponse resetPassword(@PathVariable Long id) {
-        return new AccountDto.ResetPasswordResponse(this.userService.resetPassword(id));
+    public UserDto.ResetPasswordResponse resetPassword(@PathVariable Long id) {
+        return new UserDto.ResetPasswordResponse(this.userService.resetPassword(id));
     }
 
     @JsonView(PageJsonView.class)
@@ -51,13 +51,13 @@ public class UserController {
     @JsonView(SaveJsonView.class)
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping()
-    public User save(@RequestBody AccountDto.SaveRequest saveRequest) {
+    public User save(@RequestBody UserDto.SaveRequest saveRequest) {
         return this.userService.save(saveRequest);
     }
 
     @PutMapping("changeState")
     @PreAuthorize("hasRole('ADMIN')")
-    public Boolean changeState(@RequestBody AccountDto.ChangeStateRequest changeStateRequest) {
+    public Boolean changeState(@RequestBody UserDto.ChangeStateRequest changeStateRequest) {
         return this.userService.changeState(changeStateRequest);
     }
 
@@ -78,7 +78,7 @@ public class UserController {
     }
 
     @PutMapping("updatePassword")
-    public void updatePassword(@RequestBody AccountDto.UpdatePasswordRequest updatePasswordRequest) {
+    public void updatePassword(@RequestBody UserDto.UpdatePasswordRequest updatePasswordRequest) {
         this.userService.updatePassword(updatePasswordRequest);
     }
 
@@ -92,7 +92,7 @@ public class UserController {
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ADMIN')")
     @JsonView(UpdateJsonView.class)
-    public User update(@PathVariable Long id, @RequestBody AccountDto.UpdateRequest updateRequest) {
+    public User update(@PathVariable Long id, @RequestBody UserDto.UpdateRequest updateRequest) {
         return this.userService.update(id, updateRequest);
     }
 

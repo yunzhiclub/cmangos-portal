@@ -1,8 +1,10 @@
 package club.yunzhi.wowserver.service;
 
-import club.yunzhi.wowserver.dto.AccountDto;
+import club.yunzhi.wowserver.dto.UserDto;
+import club.yunzhi.wowserver.entity.Account;
 import club.yunzhi.wowserver.entity.User;
 import club.yunzhi.wowserver.entity.Role;
+import club.yunzhi.wowserver.repository.AccountRepository;
 import club.yunzhi.wowserver.repository.UserRepository;
 import club.yunzhi.wowserver.repository.RoleRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -36,12 +38,12 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     private final PasswordEncoder passwordEncoder;
 
-    private final RoleRepository roleRepository;
+    private final AccountRepository accountRepository;
 
-    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, RoleRepository roleRepository) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AccountRepository accountRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
-        this.roleRepository = roleRepository;
+        this.accountRepository = accountRepository;
     }
 
     @Override
@@ -79,8 +81,13 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public User save(AccountDto.SaveRequest saveRequest) {
+    public User save(UserDto.SaveRequest saveRequest) {
+        Account account = new Account();
+        account.setUsername(saveRequest.getUsername());
+        account.setPassword("yunzhi");
+        this.accountRepository.save(account);
         User user = new User();
+        user.setAccount(account);
         user.setName(saveRequest.getName());
         user.setUsername(saveRequest.getUsername());
         user.setPassword("yunzhi");
@@ -88,23 +95,27 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public Boolean changeState(AccountDto.ChangeStateRequest changeStateRequest) {
-        User user = this.userRepository.findById(changeStateRequest.getAccountId()).orElseThrow(EntityNotFoundException::new);
+    public Boolean changeState(UserDto.ChangeStateRequest changeStateRequest) {
+        User user = this.userRepository.findById(changeStateRequest.getUserId()).orElseThrow(EntityNotFoundException::new);
         user.setState(!user.getState());
         return this.userRepository.save(user).getState();
     }
 
     @Override
     public boolean checkPasswordIsRight(String oldPassword) {
-        return !(this.getCurrentLoginAccount().isPresent() && this.passwordEncoder.matches(oldPassword, this.getCurrentLoginAccount().get().getPassword()));
+        return !(this.getCurrentLoginUser().isPresent() && this.passwordEncoder.matches(oldPassword, this.getCurrentLoginUser().get().getPassword()));
     }
 
     @Override
-    public void updatePassword(AccountDto.UpdatePasswordRequest updatePasswordRequest) {
-        this.getCurrentLoginAccount().ifPresent(account -> {
-            if (this.passwordEncoder.matches(updatePasswordRequest.getOldPassword(), account.getPassword())) {
-                account.setPassword(updatePasswordRequest.getNewPassword());
-                this.userRepository.save(account);
+    public void updatePassword(UserDto.UpdatePasswordRequest updatePasswordRequest) {
+        this.getCurrentLoginUser().ifPresent(user -> {
+            if (this.passwordEncoder.matches(updatePasswordRequest.getOldPassword(), user.getPassword())) {
+                user.setPassword(updatePasswordRequest.getNewPassword());
+                this.userRepository.save(user);
+                if (user.getAccount() != null) {
+                    user.getAccount().setPassword(updatePasswordRequest.getNewPassword());
+                    this.accountRepository.save(user.getAccount());
+                }
             }
         });
     }
@@ -115,7 +126,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public User update(Long id, AccountDto.UpdateRequest updateRequest) {
+    public User update(Long id, UserDto.UpdateRequest updateRequest) {
         User user = this.getById(id);
         user.setName(updateRequest.getName());
         List<Role> roles = new ArrayList<>();
@@ -132,10 +143,14 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         User user = this.userRepository.findById(id).orElseThrow(EntityNotFoundException::new);
         user.setPassword(password);
         this.userRepository.save(user);
+        if (user.getAccount() != null) {
+            user.getAccount().setPassword(password);
+            this.accountRepository.save(user.getAccount());
+        }
         return password;
     }
 
-    public Optional<User> getCurrentLoginAccount() {
+    public Optional<User> getCurrentLoginUser() {
         return this.userRepository.findById(this.getCurrentLoginAccountId());
     }
 }
