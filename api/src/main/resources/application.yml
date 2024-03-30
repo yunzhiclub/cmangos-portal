@@ -1,8 +1,8 @@
 spring:
   profiles:
-    active: panjie-tute
+    active: panjie-home
   datasource:
-    url: "jdbc:mysql://localhost:3306/minio-brower?characterEncoding=utf-8"
+    url: "jdbc:mysql://localhost:3306/wow-auth?characterEncoding=utf-8"
     username: "root"
     password: ""
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -58,7 +58,7 @@ spring:
     activate:
       on-profile: panjie-tute
   datasource:
-    url: "jdbc:mysql://localhost:3308/minio-brower?characterEncoding=utf-8"
+    url: "jdbc:mysql://localhost:3308/wow-auth?characterEncoding=utf-8"
     username: "root"
     password: ""
   jpa:
@@ -82,14 +82,14 @@ spring:
     activate:
       on-profile: panjie-home
   datasource:
-    url: "jdbc:mysql://localhost:3309/minio-brower?characterEncoding=utf-8"
+    url: "jdbc:mysql://localhost:3309/wow-auth?characterEncoding=utf-8"
     username: "root"
     password: "root"
   jpa:
     generate-ddl: true
     show-sql: true
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
   flyway:
     enabled: true
     

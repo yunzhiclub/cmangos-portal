@@ -20,11 +20,11 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 
 @RestController
-@RequestMapping("account")
-public class AccountController {
+@RequestMapping("user")
+public class UserController {
     private final UserService userService;
 
-    public AccountController(UserService userService) {
+    public UserController(UserService userService) {
         this.userService = userService;
     }
 

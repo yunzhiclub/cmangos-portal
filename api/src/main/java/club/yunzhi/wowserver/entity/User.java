@@ -39,8 +39,8 @@ public class User extends BaseEntity<Long> implements UserDetails {
     @Getter
     @Setter
     @JoinTable(
-        name = "account_roles",
-        joinColumns = @JoinColumn(name = "account_id"),
+        name = "user_roles",
+        joinColumns = @JoinColumn(name = "user_id"),
         inverseJoinColumns = @JoinColumn(name = "role_id"))
     List<Role> roles = new ArrayList<>();
 

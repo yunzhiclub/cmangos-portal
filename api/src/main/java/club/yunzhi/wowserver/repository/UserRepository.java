@@ -25,6 +25,4 @@ public interface UserRepository extends CrudRepository<User, Long>, PagingAndSor
         Specification<User> specification = AccountSpecs.containingName(name);
         return this.findAll(specification, pageable);
     }
-
-    List<User> findAllByRole(int i);
 }
