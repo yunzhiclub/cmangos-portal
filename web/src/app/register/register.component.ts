@@ -10,7 +10,7 @@ import { Route, Router } from '@angular/router';
   styleUrls: ['./register.component.css']
 })
 export class RegisterComponent {
-  
+
   formGroup = new FormGroup({
     name: new FormControl('', Validators.required),
     username: new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(30)]),
@@ -34,7 +34,7 @@ export class RegisterComponent {
 
   onSubmit() {
     const formValue = this.formGroup.value;
-    this.userService.register({name: formValue.name, username: formValue.username, password: formValue.password})
+    this.userService.register({name: formValue.name, email: formValue.email, username: formValue.username, password: formValue.password})
     .subscribe(() => {
       this.commonService.success(() => {
         this.router.navigateByUrl('login');

@@ -28,7 +28,7 @@ interface UserState extends Store<User> {
   providedIn: 'root'
 })
 export class UserService extends Store<UserState> {
-  
+
   static currentUser(state: UserState): User {
     return state.currentUser;
   }
@@ -192,7 +192,7 @@ export class UserService extends Store<UserState> {
     }));
   }
 
-  register(user: { name: string; username: string; password: string; }): Observable<void> {
+  register(user: { name: string; email: string; username: string; password: string; }): Observable<void> {
     return this.httpClient.post<void>('/user/register', user);
   }
 

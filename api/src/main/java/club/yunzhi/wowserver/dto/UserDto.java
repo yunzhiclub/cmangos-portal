@@ -1,5 +1,8 @@
 package club.yunzhi.wowserver.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import org.checkerframework.checker.units.qual.Length;
@@ -36,10 +39,23 @@ public class UserDto {
 
     @Data
     public static class RegisterRequest {
-        private String name;    
+        @NotBlank
+        private String name;
+
+        @NotBlank
+        @Size(min = 6, max = 30)
         private String username;
+
+        @NotNull
+        @Email
         private String email;
+
+        @NotBlank
+        @Size(min = 6, max = 30)
         private String password;
+
+        public RegisterRequest() {
+        }
     }
 
     @Data

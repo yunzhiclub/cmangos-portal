@@ -6,11 +6,10 @@ import club.yunzhi.wowserver.entity.Account;
 import club.yunzhi.wowserver.entity.User;
 import club.yunzhi.wowserver.entity.Role;
 import club.yunzhi.wowserver.repository.AccountRepository;
-import club.yunzhi.wowserver.repository.UserRepository;
 import club.yunzhi.wowserver.repository.RoleRepository;
+import club.yunzhi.wowserver.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.checkerframework.checker.units.qual.s;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -42,10 +41,13 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     private final AccountRepository accountRepository;
 
-    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AccountRepository accountRepository) {
+    private final RoleRepository roleRepository;
+
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AccountRepository accountRepository, RoleRepository roleRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.accountRepository = accountRepository;
+        this.roleRepository = roleRepository;
     }
 
     @Override
@@ -98,6 +100,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         user.setEmail(email);
         user.setUsername(username);
         user.setPassword(password);
+        this.roleRepository.findByKey(Role.KEY_USER).ifPresent(role -> user.getRoles().add(role));
         return this.userRepository.save(user);
     }
 
