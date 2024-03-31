@@ -34,6 +34,11 @@ public class UserController {
         return this.userService.findByUsername(account.getName());
     }
 
+    @PostMapping("register")
+    public void register(UserDto.RegisterRequest request) {
+        this.userService.register(request);
+    }
+
     @PutMapping("resetPassword/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public UserDto.ResetPasswordResponse resetPassword(@PathVariable Long id) {

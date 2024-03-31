@@ -1,6 +1,7 @@
 package club.yunzhi.wowserver.service;
 
 import club.yunzhi.wowserver.dto.UserDto;
+import club.yunzhi.wowserver.dto.UserDto.RegisterRequest;
 import club.yunzhi.wowserver.entity.Account;
 import club.yunzhi.wowserver.entity.User;
 import club.yunzhi.wowserver.entity.Role;
@@ -9,6 +10,7 @@ import club.yunzhi.wowserver.repository.UserRepository;
 import club.yunzhi.wowserver.repository.RoleRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.checkerframework.checker.units.qual.s;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -82,15 +84,20 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Override
     public User save(UserDto.SaveRequest saveRequest) {
+       return this.save(saveRequest.getName(), saveRequest.getUsername(), "yunzhi", null);
+    }
+
+    private User save(String name, String username, String password, String email) {
         Account account = new Account();
-        account.setUsername(saveRequest.getUsername());
-        account.setPassword("yunzhi");
+        account.setUsername(username);
+        account.setPassword(password);
         this.accountRepository.save(account);
         User user = new User();
         user.setAccount(account);
-        user.setName(saveRequest.getName());
-        user.setUsername(saveRequest.getUsername());
-        user.setPassword("yunzhi");
+        user.setName(name);
+        user.setEmail(email);
+        user.setUsername(username);
+        user.setPassword(password);
         return this.userRepository.save(user);
     }
 
@@ -152,5 +159,10 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     public Optional<User> getCurrentLoginUser() {
         return this.userRepository.findById(this.getCurrentLoginAccountId());
+    }
+
+    @Override
+    public void register(RegisterRequest request) {
+        this.save(request.getName(), request.getUsername(), request.getPassword(), request.getEmail());
     }
 }

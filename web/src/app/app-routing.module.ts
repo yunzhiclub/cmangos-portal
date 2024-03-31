@@ -15,6 +15,10 @@ const routes: Routes = [
     loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule)
   },
   {
+    path: 'register',
+    loadChildren: () => import('./register/register-routing.module').then(m => m.RegisterRoutingModule)
+  },
+  {
     path: '',
     component: LayoutComponent,
     canActivateChild: [() => {

@@ -1,6 +1,9 @@
 package club.yunzhi.wowserver.dto;
 
 import lombok.Data;
+
+import org.checkerframework.checker.units.qual.Length;
+import org.checkerframework.common.value.qual.MinLen;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -29,6 +32,14 @@ public class UserDto {
     public static class UpdatePasswordRequest {
         private String oldPassword;
         private String newPassword;
+    }
+
+    @Data
+    public static class RegisterRequest {
+        private String name;    
+        private String username;
+        private String email;
+        private String password;
     }
 
     @Data
