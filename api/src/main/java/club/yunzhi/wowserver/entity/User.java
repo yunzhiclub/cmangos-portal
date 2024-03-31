@@ -33,6 +33,10 @@ public class User extends BaseEntity<Long> implements UserDetails {
 
     @JsonView(UsernameView.class)
     private String username;
+    
+    @Setter
+    @Getter
+    private String email = "";
 
     @ManyToMany
     @JsonView(RolesView.class)

@@ -37,7 +37,7 @@ public class WebConfiguration implements WebMvcConfigurer {
                 .addFilterAfter(xAuthTokenAfterFilter, BasicAuthenticationFilter.class)
                 .authorizeHttpRequests(authorization ->
                     authorization
-                        .requestMatchers("/webhook/**").permitAll()
+                        .requestMatchers("/user/register").permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(withDefaults()); // 启用HTTP基本认证

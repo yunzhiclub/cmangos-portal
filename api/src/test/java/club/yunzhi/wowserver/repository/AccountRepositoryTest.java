@@ -19,7 +19,6 @@ class AccountRepositoryTest {
     AccountRepository accountRepository;
     @Test
     void test() {
-
         Account account = this.accountRepository.findById(1L).get();
         account.setPassword("liuyan");
         this.accountRepository.save(account);

@@ -1,6 +1,12 @@
 package club.yunzhi.wowserver.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
+
+import org.checkerframework.checker.units.qual.Length;
+import org.checkerframework.common.value.qual.MinLen;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -29,6 +35,27 @@ public class UserDto {
     public static class UpdatePasswordRequest {
         private String oldPassword;
         private String newPassword;
+    }
+
+    @Data
+    public static class RegisterRequest {
+        @NotBlank
+        private String name;
+
+        @NotBlank
+        @Size(min = 6, max = 30)
+        private String username;
+
+        @NotNull
+        @Email
+        private String email;
+
+        @NotBlank
+        @Size(min = 6, max = 30)
+        private String password;
+
+        public RegisterRequest() {
+        }
     }
 
     @Data

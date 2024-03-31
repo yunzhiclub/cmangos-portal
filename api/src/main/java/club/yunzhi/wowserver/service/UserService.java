@@ -1,6 +1,7 @@
 package club.yunzhi.wowserver.service;
 
 import club.yunzhi.wowserver.dto.UserDto;
+import club.yunzhi.wowserver.dto.UserDto.RegisterRequest;
 import club.yunzhi.wowserver.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,4 +30,6 @@ public interface UserService {
     User update(Long id, UserDto.UpdateRequest updateRequest);
 
     String resetPassword(Long id);
+
+    void register(RegisterRequest request);
 }
