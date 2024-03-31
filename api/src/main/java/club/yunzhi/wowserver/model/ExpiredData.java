@@ -1,7 +1,7 @@
 package club.yunzhi.wowserver.model;
 
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
 
 @Getter
 public class ExpiredData<T> {

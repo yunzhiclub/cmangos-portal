@@ -2,12 +2,9 @@ package club.yunzhi.wowserver.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-
-import org.checkerframework.checker.units.qual.Length;
-import org.checkerframework.common.value.qual.MinLen;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,12 +15,11 @@ import java.util.List;
 public class UserDto {
     @Data
     public static class SaveRequest {
-        @NotNull("name not null")
+        @NotNull
         private String name;
 
-        @NotNull("username not null")
+        @NotNull
         private String username;
-
     }
 
     @Data
@@ -60,7 +56,7 @@ public class UserDto {
 
     @Data
     public static class UpdateRequest {
-        @NotNull("name not null")
+        @NotNull
         private String name;
 
         private List<IdDto<Long>> roles = new ArrayList<>();

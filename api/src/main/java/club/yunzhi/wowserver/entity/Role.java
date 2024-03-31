@@ -4,7 +4,9 @@ package club.yunzhi.wowserver.entity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Data
 public class Role extends BaseEntity<Long> {
