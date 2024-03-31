@@ -1,0 +1,128 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_TAG != null'
+
+variables:
+  PROJECT_NAME: "${CI_PROJECT_TITLE}"
+# 设置步骤（步骤间串行）
+stages:
+  - unit-test
+  - build
+  - deploy
+
+# 设置自动执行的管道名称
+angular-test:
+  # 前台使用docker来构建
+  tags:
+    - docker
+  # 设置该管道属于的步骤，同步骤的管道并行执行
+  stage: unit-test
+  image: registry.cn-beijing.aliyuncs.com/mengyunzhi/node-chrome:18.17.0
+  cache:
+    - key:
+        files:
+          - web/package-lock.json
+      paths:
+        - web/node_modules
+  before_script:
+    - cd web
+  script:
+    - env
+    - pwd
+    # 构建出错时，加入-d -dd 或 -ddd
+    - npm install -dd
+    # - npm run lint
+    # todo: test
+    # - npm run test -- --no-watch --no-progress --browsers=ChromeHeadlessCI
+    - npm run build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    # - if: $CI_COMMIT_TAG != null
+
+api-test:
+  # 后台使用docker来构建
+  tags:
+    - docker
+  stage: unit-test
+  image: chenyingzhou/jdk17-mvn-git
+  # services:
+  #   - name: mysql:5.7
+  #     alias: mysql
+  #     variables:
+  #       MYSQL_ROOT_PASSWORD: root
+  #       MYSQL_DATABASE: healthTraining
+  #     command: ['mysqld', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci']
+  cache:
+    - key:
+        files:
+          - api/pom.xml
+      paths:
+        - /root/.m2
+        - /usr/share/maven/ref/
+  before_script:
+    - cd api
+  script:
+    - env
+    - mvn -v
+    # todo: unit test
+    - mvn --batch-mode package -Dmaven.test.skip=true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    # - if: $CI_COMMIT_TAG != null
+
+angular-build:
+  tags:
+    - docker
+  stage: build
+  rules:
+    # - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_TAG != null
+  artifacts:
+    paths:
+      - web-dist
+  cache:
+    - key:
+        files:
+          - web/package-lock.json
+      paths:
+        - web/node_modules
+  image: registry.cn-beijing.aliyuncs.com/mengyunzhi/node-chrome:18.17.0
+  before_script:
+    - cd web
+  script:
+    - env
+    - sed -i "s/\$CI_COMMIT_TAG/$CI_COMMIT_TAG/g" src/version.json
+    - cat src/version.json
+    - npm install -dd
+    - |
+      if [[ $CI_COMMIT_TAG == *"#pro"* ]]; 
+      then
+        npm run build
+      else
+        npm run build:cd
+      fi
+    - mv dist/web ../web-dist
+    - ls -a -l
+
+api-build:
+  tags:
+    - docker
+  stage: build
+  rules:
+    - if: $CI_COMMIT_TAG != null
+  image: chenyingzhou/jdk17-mvn-git
+  artifacts:
+    paths:
+      - api.jar
+  cache:
+    - key:
+        files:
+          - api/pom.xml
+      paths:
+        - api/.m2/repository
+  script:
+    - cd api
+    - env
+    - mvn -v
+    - mvn package -Dmaven.test.skip
+    - mv target/*.jar ../api.jar
