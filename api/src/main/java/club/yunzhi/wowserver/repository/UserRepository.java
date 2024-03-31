@@ -2,7 +2,6 @@ package club.yunzhi.wowserver.repository;
 
 import club.yunzhi.wowserver.entity.User;
 import club.yunzhi.wowserver.repository.specs.AccountSpecs;
-import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -20,7 +19,7 @@ import java.util.Optional;
 public interface UserRepository extends CrudRepository<User, Long>, PagingAndSortingRepository<User, Long>, JpaSpecificationExecutor<User> {
     Optional<User> findByUsername(String username);
 
-    default Page<User> page(String name, @NotNull Pageable pageable) {
+    default Page<User> page(String name, Pageable pageable) {
         Specification<User> specification = AccountSpecs.containingName(name);
         return this.findAll(specification, pageable);
     }
