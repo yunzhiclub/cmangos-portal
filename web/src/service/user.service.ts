@@ -158,7 +158,7 @@ export class UserService extends Store<UserState> {
 
     headers = headers.append('Content-Type', 'application/x-www-form-urlencoded')
     headers = headers.append('Authorization',
-      'Basic ' + btoa(user.username + ':' + encodeURIComponent(user.password)));
+      'Basic ' + btoa(user.username + ':' + user.password));
     // 发起get请求并返回
     return this.httpClient.get<User>(`/user/login`, {headers})
       .pipe(tap(data => {

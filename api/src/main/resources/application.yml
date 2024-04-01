@@ -1,6 +1,6 @@
 spring:
   profiles:
-    active: panjie-home
+    active: panjie-tute
   datasource:
     url: "jdbc:mysql://localhost:3306/wow-auth?characterEncoding=utf-8"
     username: "root"
@@ -34,11 +34,6 @@ spring:
     driver-class-name:
   flyway:
     enabled: false
-app:
-  minio:
-    endpoint: http://127.0.0.1:9000
-    accessKey: rqf4plwJ5twsGj0lguhI
-    secretKey: A8G2Q2WT6af82xNJwRsrLPZn1oDgALjHK4B5T7Gk
 
 ---
 spring:
@@ -57,13 +52,6 @@ spring:
 server:
   port: 8080
 
-app:
-  minio:
-    endpoint: http://127.0.0.1:9000
-    accessKey: UjXVlLV37Twzg0Hf9ApQ
-    secretKey: sc0o244O3HrhjcOpqd5koPe00ePQlkeNvo55ZeZ9
-  label-studio:
-    api-url: http://10.20.1.228:8080   # label studio 回推数据时，本服务的访问地址
 ---
 spring:
   config:
