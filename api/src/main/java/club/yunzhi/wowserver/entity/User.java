@@ -32,6 +32,7 @@ public class User extends BaseEntity<Long> implements UserDetails {
     private String password;
 
     @JsonView(UsernameView.class)
+    @Column(unique = true)
     private String username;
     
     @Setter

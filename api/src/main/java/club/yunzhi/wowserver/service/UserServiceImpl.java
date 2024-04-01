@@ -53,12 +53,8 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Override
     @Transactional
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Optional<User> accountOptional = this.userRepository.findByUsername(username);
-        if (!accountOptional.isPresent()) {
-            throw new UsernameNotFoundException("username is not match");
-        }
+        User user = this.userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("username not found"));
 
-        User user = accountOptional.get();
         // 防止后期进行用户权限调用时报no session错误
         user.getAuthorities();
         return user;

@@ -1,0 +1,1 @@
+alter table user add constraint UK_sb8bbouer5wak8vyiiy4pf2bx unique (username);

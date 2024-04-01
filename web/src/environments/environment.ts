@@ -7,7 +7,7 @@ export const environment = {
   cd: false,
   apiUrl: '/api',
   color: '#007BFF',
-  title: '图像标注',
+  title: '追忆WOW',
   style: 'record',
   size: 10,
   dev: true
