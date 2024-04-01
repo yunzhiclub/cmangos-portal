@@ -158,12 +158,31 @@ export class UserService extends Store<UserState> {
 
     headers = headers.append('Content-Type', 'application/x-www-form-urlencoded')
     headers = headers.append('Authorization',
-      'Basic ' + btoa(user.username + ':' + user.password));
+      'Basic ' + btoa(this.toBinary(user.username + ':' + user.password)));
     // 发起get请求并返回
     return this.httpClient.get<User>(`/user/login`, {headers})
       .pipe(tap(data => {
         this.setCurrentLoginUser(data);
       }));
+  }
+
+  /**
+   * 解决btoa不支持特殊字符的问题
+   * @param str
+   */
+  toBinary(str: string) {
+    let result = "";
+
+    str = encodeURIComponent(str);
+
+    for (let i = 0; i < str.length; i++)
+      if (str[i] == "%") {
+        result += String.fromCharCode(parseInt(str.substring(i + 1, i + 3), 16));
+        i += 2;
+      } else
+        result += str[i];
+
+    return result;
   }
 
   /**
@@ -192,7 +211,7 @@ export class UserService extends Store<UserState> {
     }));
   }
 
-  register(user: { name: string; email: string; username: string; password: string; }): Observable<void> {
+  register(user: {name: string; email: string; username: string; password: string;}): Observable<void> {
     return this.httpClient.post<void>('/user/register', user);
   }
 
