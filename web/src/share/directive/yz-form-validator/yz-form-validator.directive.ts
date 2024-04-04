@@ -56,6 +56,7 @@ export class YzFormValidatorDirective implements  OnInit, OnDestroy{
       minlength: '最小长度为6个字符',
       maxlength: '最大长度为20个字符',
       passwordNotMatch: '密码不相同',
+      email: '邮箱格式不正确'
     };
     const errorKeys = Object.keys(this.control.errors || {});
     if (errorKeys.length > 0) {
