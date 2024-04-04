@@ -31,7 +31,7 @@ export class RegisterComponent implements OnInit {
   checkPassword() {
     this.formGroup.valueChanges.subscribe(() => {
       if (this.formGroup.get('repassword').value.length >= 6) {
-        if (this.formGroup.get('password')?.value === this.formGroup.get('repassword')?.value) {
+        if (this.formGroup.get('password').value === this.formGroup.get('repassword').value) {
           this.formGroup.get('repassword').setErrors(null);
         } else {
           this.formGroup.get('repassword').setErrors({passwordNotMatch: '密码不相同'});
