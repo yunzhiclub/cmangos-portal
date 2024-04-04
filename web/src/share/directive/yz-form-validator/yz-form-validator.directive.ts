@@ -24,7 +24,6 @@ export class YzFormValidatorDirective implements  OnInit, OnDestroy{
   }
 
   @HostListener('mouseenter') onMouseEnter() {
-    console.log(this.control);
     if (this.control.status === "INVALID") {
       this.showErrorMessage();
     }
