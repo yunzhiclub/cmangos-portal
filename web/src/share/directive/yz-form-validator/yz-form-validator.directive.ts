@@ -1,4 +1,4 @@
-import {Directive, ElementRef, Input, OnDestroy, OnInit, Renderer2} from '@angular/core';
+import {Directive, ElementRef, HostListener, Input, OnDestroy, OnInit, Renderer2} from '@angular/core';
 import {AbstractControl, FormControl} from "@angular/forms";
 import {Subject} from "rxjs";
 declare var $: any;
@@ -23,18 +23,29 @@ export class YzFormValidatorDirective implements  OnInit, OnDestroy{
     });
   }
 
+  @HostListener('mouseenter') onMouseEnter() {
+    if (this.control.status === "INVALID") {
+      this.showErrorMessage();
+    }
+  }
+
+  @HostListener('mouseleave') onMouseLeave() {
+    this.hideErrorMessage();
+  }
+
   updateStyles() {
     this.renderer.removeClass(this.elementRef.nativeElement, 'is-valid');
     this.renderer.removeClass(this.elementRef.nativeElement, 'is-invalid');
     if (this.control.dirty || this.control.touched) {
       if (this.control.valid) {
+        this.renderer.removeAttribute(this.elementRef.nativeElement, 'data-original-title');
+        this.renderer.removeAttribute(this.elementRef.nativeElement, 'data-toggle');
+        this.renderer.removeAttribute(this.elementRef.nativeElement, 'title');
         this.renderer.addClass(this.elementRef.nativeElement, 'is-valid');
       } else if (this.control.invalid) {
         this.renderer.addClass(this.elementRef.nativeElement, 'is-invalid');
         this.showErrorMessage();
-        setTimeout(() => {
-          this.hideErrorMessage();
-        },1000);
+
       }
     }
   }
@@ -44,6 +55,8 @@ export class YzFormValidatorDirective implements  OnInit, OnDestroy{
       required: '此字段不允许为空',
       minlength: '最小长度为6个字符',
       maxlength: '最大长度为20个字符',
+      passwordNotMatch: '密码不相同',
+      email: '邮箱格式不正确'
     };
     const errorKeys = Object.keys(this.control.errors || {});
     if (errorKeys.length > 0) {

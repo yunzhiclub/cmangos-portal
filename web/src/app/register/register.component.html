@@ -3,23 +3,23 @@
         <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
             <div class="form-group">
                 <label for="name"><code>*</code>姓名</label>
-                <input type="text" class="form-control" id="name" placeholder="请输入姓名" formControlName="name"/>
+                <input type="text" class="form-control" id="name" [yzFormValidator]="formGroup.get('name')" formControlName="name" placeholder="请输入姓名"/>
               </div>
             <div class="form-group">
               <label for="username"><code>*</code>用户名(6-30位)</label>
-              <input type="text" class="form-control" id="username" placeholder="请输入用户名" formControlName="username"/>
+              <input type="text" class="form-control" id="username" [yzFormValidator]="formGroup.get('username')" formControlName="username" placeholder="请输入用户名"/>
             </div>
             <div class="form-group">
                 <label for="email"><code>*</code>邮箱(后期用于密码重置等功能)</label>
-                <input type="email" class="form-control" id="email" placeholder="请输入邮箱" formControlName="email"/>
+                <input type="email" class="form-control" id="email" [yzFormValidator]="formGroup.get('email')" formControlName="email" placeholder="请输入邮箱"/>
               </div>
             <div class="form-group">
               <label for="password"><code>*</code>密码(6-30位)</label>
-              <input type="password" class="form-control" id="password" placeholder="请输入密码" formControlName="password"/>
+              <input type="password" class="form-control" id="password" [yzFormValidator]="formGroup.get('password')" formControlName="password" placeholder="请输入密码"/>
             </div>
             <div class="form-group">
                 <label for="repassword"><code>*</code>确认密码</label>
-                <input type="password" class="form-control" id="repassword" placeholder="请再次输入密码" formControlName="repassword"/>
+                <input type="password" class="form-control" id="repassword" [yzFormValidator]="formGroup.get('repassword')" formControlName="repassword" placeholder="请再次输入密码"/>
               </div>
             <hr>
             <button type="submit" [disabled]="formGroup.invalid"
@@ -28,6 +28,6 @@
         </form>
     </div>
 </div>
-  
+
 
 

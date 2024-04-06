@@ -1,36 +1,44 @@
-import { Component } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import {Component, OnInit} from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { UserService } from '../../service/user.service';
 import { CommonService } from '../../service/common.service';
-import { Route, Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
 
   formGroup = new FormGroup({
-    name: new FormControl('', Validators.required),
-    username: new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(30)]),
-    email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(30)]),
-    repassword: new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(30)])
-  }, [this.checkPassword]);
+    name: new FormControl<string>('', Validators.required),
+    username: new FormControl<string>('', [Validators.required, Validators.minLength(6), Validators.maxLength(30)]),
+    email: new FormControl<string>('', [Validators.required, Validators.email]),
+    password: new FormControl<string>('', [Validators.required, Validators.minLength(6), Validators.maxLength(30)]),
+    repassword: new FormControl<string>('', [Validators.required, Validators.minLength(6), Validators.maxLength(30),])
+  });
 
   constructor(private userService: UserService,
     private router: Router,
     private commonService: CommonService) {
   }
 
-  checkPassword(control: AbstractControl): ValidationErrors | null {
-    if (control.get('password').value === control.get('repassword').value) {
-      return null;
-    }
-    return {passwordNotMatch: '密码不匹配'}
+  ngOnInit(): void {
+     this.checkPassword();
   }
 
+  checkPassword() {
+    this.formGroup.valueChanges.subscribe(() => {
+      if (this.formGroup.get('repassword').value.length >= 6) {
+        if (this.formGroup.get('password').value === this.formGroup.get('repassword').value) {
+          this.formGroup.get('repassword').setErrors(null);
+        } else {
+          this.formGroup.get('repassword').setErrors({passwordNotMatch: '密码不相同'});
+        }
+      }
+    });
+  }
 
   onSubmit() {
     const formValue = this.formGroup.value;
