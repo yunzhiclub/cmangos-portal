@@ -26,19 +26,18 @@ public class Account {
     @JsonView(PasswordView.class)
     private String password;
 
-    @Column(columnDefinition = "BINARY(32)")
+    @Lob
+    @Column(columnDefinition = "LONGTEXT", name = "s")
     @JsonView(SaltView.class)
     private byte[] salt;
 
-    @Column(columnDefinition = "BINARY(32)")
+    @Lob
+    @Column(columnDefinition = "LONGTEXT", name = "v")
     @JsonView(VerifierView.class)
     private byte[] verifier;
 
     // 4 = Chinese
-    private Byte locale = 4;
-
-    // 关联 ID
-    private int recruiter = 0;
+    private String locale = "";
 
     public void setUsername(String username) {
         if (username != null) {

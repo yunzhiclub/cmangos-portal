@@ -3,11 +3,14 @@ version: '3.1'
 
 services:
 
-  db:
-    image: mysql:8.2
+  wow-db:
+    image: mariadb:10.11.4
     command: --default-authentication-plugin=caching_sha2_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     restart: always
     environment:
+      MYSQL_DATABASE: classicrealmd
+      MYSQL_USER: cmangos
+      MYSQL_PASSWORD: cmangos
       MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
     ports:
       - 3308:3306
