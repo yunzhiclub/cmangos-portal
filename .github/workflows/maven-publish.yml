@@ -9,7 +9,7 @@ on:
       - 'v*'   # 只要 v 开头的 tag 就触发
 
 jobs:
-  build:
+  build-api:
 
     runs-on: ubuntu-latest
     permissions:
@@ -36,3 +36,49 @@ jobs:
         name: jar-${{ github.ref_name }}
         path: api/target/*.jar
         retention-days: 90
+  # ========================
+  # Web 构建
+  # ========================
+  build-web:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 18.17
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.17.0
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Inject Tag into version.json
+        run: |
+          echo "Replacing tag in src/version.json"
+          sed -i "s/\$CI_COMMIT_TAG/${GITHUB_REF_NAME}/g" src/version.json
+          cat src/version.json
+        
+      - name: Build Angular
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == *"#pro"* ]]; then
+            echo "Building production"
+            npm run build
+          else
+            echo "Building cd"
+            npm run build:cd
+          fi
+
+      - name: Upload Web Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-${{ github.ref_name }}
+          path: dist/web
+          retention-days: 90    
