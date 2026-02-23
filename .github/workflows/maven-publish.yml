@@ -4,9 +4,8 @@
 name: Maven Package
 
 on:
-  push:
-    tags:
-      - 'v*'   # 只要 v 开头的 tag 就触发
+  release:
+    types: [created]
 
 jobs:
   build-api:
@@ -80,5 +79,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: web-${{ github.ref_name }}
-          path: dist/web
+          path: web/dist
           retention-days: 90    
