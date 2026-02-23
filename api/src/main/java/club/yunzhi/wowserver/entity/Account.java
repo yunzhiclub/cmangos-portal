@@ -1,10 +1,13 @@
 package club.yunzhi.wowserver.entity;
 
+import club.yunzhi.wowserver.model.AccountCreator;
 import club.yunzhi.wowserver.service.WowAuthenticator;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.HexFormat;
 
 /**
@@ -29,12 +32,12 @@ public class Account {
     @Lob
     @Column(columnDefinition = "LONGTEXT", name = "s")
     @JsonView(SaltView.class)
-    private byte[] salt;
+    private String salt;
 
     @Lob
     @Column(columnDefinition = "LONGTEXT", name = "v")
     @JsonView(VerifierView.class)
-    private byte[] verifier;
+    private String verifier;
 
     // 4 = Chinese
     private String locale = "";
@@ -54,13 +57,10 @@ public class Account {
 
     public void generateVerifier() {
         if (this.username != null && this.password != null) {
-            this.salt = WowAuthenticator.generateSalt();
-            this.verifier = WowAuthenticator.calculateVerifier(this.username, this.password, this.salt);
+            AccountCreator.AccountData accountData = AccountCreator.createAccountData(username, password);
+            this.setVerifier(accountData.v);
+            this.setSalt(accountData.s);
         }
-    }
-
-    public String getPassword() {
-        return HexFormat.of().formatHex(this.salt) + ":" + HexFormat.of().formatHex(this.salt);
     }
 
     public interface PasswordView {
