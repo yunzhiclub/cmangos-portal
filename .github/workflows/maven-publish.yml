@@ -4,9 +4,8 @@
 name: Maven Package
 
 on:
-  push:
-    tags:
-      - 'v*'   # 只要 v 开头的 tag 就触发
+  release:
+    types: [created]
 
 jobs:
   build-api:
