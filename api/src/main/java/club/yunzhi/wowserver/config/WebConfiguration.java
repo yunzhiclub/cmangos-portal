@@ -80,6 +80,6 @@ public class WebConfiguration implements WebMvcConfigurer {
 
     @Bean
     public MangosSoapClient mangosSoapClient() {
-        return MangosSoapClientBuilder.build("192.168.10.103", 8787);
+        return MangosSoapClientBuilder.build("192.168.10.103", 7878);
     }
 }
