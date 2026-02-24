@@ -1,6 +1,8 @@
 package club.yunzhi.wowserver.config;
 
 import club.yunzhi.wowserver.entity.User;
+import club.yunzhi.wowserver.service.MangosSoapClient;
+import club.yunzhi.wowserver.soap.MangosSoapClientBuilder;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -74,5 +76,10 @@ public class WebConfiguration implements WebMvcConfigurer {
         final AntPathMatcher pathMatcher = new AntPathMatcher();
         pathMatcher.setCaseSensitive(false);
         configurer.setPathMatcher(pathMatcher);
+    }
+
+    @Bean
+    public MangosSoapClient mangosSoapClient() {
+        return MangosSoapClientBuilder.build("192.168.10.103", 8787);
     }
 }
