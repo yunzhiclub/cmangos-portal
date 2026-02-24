@@ -8,4 +8,5 @@ import org.springframework.data.repository.CrudRepository;
  * @date 2024/3/30
  */
 public interface AccountRepository extends CrudRepository<Account, Long> {
+    Account findByUsername(String upperCase);
 }

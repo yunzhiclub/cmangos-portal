@@ -42,12 +42,15 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     private final AccountRepository accountRepository;
 
     private final RoleRepository roleRepository;
+    
+    private final MangosSoapClient mangosSoapClient;
 
-    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AccountRepository accountRepository, RoleRepository roleRepository) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AccountRepository accountRepository, RoleRepository roleRepository, MangosSoapClient mangosSoapClient) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.accountRepository = accountRepository;
         this.roleRepository = roleRepository;
+        this.mangosSoapClient = mangosSoapClient;
     }
 
     @Override
@@ -86,9 +89,8 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     private User save(String name, String username, String password, String email) {
-        Account account = new Account();
-        account.setUsername(username);
-        account.setPassword(password);
+        this.mangosSoapClient.createAccount(username, password);
+        Account account = this.accountRepository.findByUsername(username.toUpperCase());
         this.accountRepository.save(account);
         User user = new User();
         user.setAccount(account);
@@ -119,8 +121,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
                 user.setPassword(updatePasswordRequest.getNewPassword());
                 this.userRepository.save(user);
                 if (user.getAccount() != null) {
-                    user.getAccount().setPassword(updatePasswordRequest.getNewPassword());
-                    this.accountRepository.save(user.getAccount());
+                    this.mangosSoapClient.setPassword(user.getUsername(), updatePasswordRequest.getNewPassword());
                 }
             }
         });
@@ -150,7 +151,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         user.setPassword(password);
         this.userRepository.save(user);
         if (user.getAccount() != null) {
-            user.getAccount().setPassword(password);
+            this.mangosSoapClient.setPassword(user.getUsername(), password);
             this.accountRepository.save(user.getAccount());
         }
         return password;

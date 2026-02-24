@@ -16,12 +16,4 @@ public class AccountServiceImpl implements AccountService {
     public AccountServiceImpl(AccountRepository accountRepository) {
         this.accountRepository = accountRepository;
     }
-
-    @Override
-    public Account save(AccountDto.SaveRequest request) {
-        Account account = new Account();
-        account.setUsername(request.getUsername());
-        account.setPassword(request.getPassword());
-        return this.accountRepository.save(account);
-    }
 }
